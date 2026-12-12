@@ -1,0 +1,255 @@
+---
+import VocareBase from '@layouts/VocareBase.astro';
+import LogoVocare from '@components/LogoVocare.astro';
+
+// Total de membros da rede (independe de quantos têm perfil publicado)
+const TOTAL_MEMBROS = 94;
+
+// Avisos dos programas — editáveis no PagesCMS (src/data/avisos.json)
+import avisosData from '../data/avisos.json';
+const avisos = avisosData.avisos;
+
+
+const areas = [
+  'Governos e administração pública',
+  'Organismos internacionais',
+  'Organizações da sociedade civil',
+  'Universidades e centros de pesquisa',
+  'Consultorias e soluções para políticas públicas',
+];
+const iniciativas = [
+  'Encontros e eventos da comunidade',
+  'Espaços de troca entre profissionais da rede',
+  'Iniciativas de formação e mentoria',
+  'Desenvolvimento de projetos e iniciativas colaborativas',
+];
+---
+
+<VocareBase titulo="Início">
+  <!-- BARRA DE AVISOS (fixa/editável) -->
+  <div class="avisos">
+    <div class="v-container avisos__linha">
+      {avisos.map((a) => (
+        <a href={a.href} class="aviso">
+          <span class={`aviso__pill ${a.aberto ? 'is-aberto' : ''}`}>
+            {a.aberto ? 'Inscrições abertas' : 'Inscrições fechadas'}
+          </span>
+          <span class="aviso__prog">{a.programa}</span>
+          <span class="aviso__info">{a.info}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="v-hero">
+    <div class="v-container v-hero__grade">
+      <div>
+        <span class="v-pill">A Rede Vocare</span>
+        <h1>Existimos para conectar pessoas com vocação para o público.</h1>
+        <p class="v-hero__texto">
+          Uma rede alumni de estudantes e profissionais comprometidos com o fortalecimento e a conexão de pessoas, para que possam colocar sua vocação pelo público em prática.
+        </p>
+        <div class="v-hero__acoes">
+          <a href="/membros" class="v-btn v-btn--claro">Conheça os membros</a>
+          <a href="#programas" class="v-btn v-btn--linha-claro">Nossos programas</a>
+        </div>
+      </div>
+    <div class="v-hero__marca"><img src="/vocare/logo vocare branca (2).png" alt="Rede Vocare" class="v-hero__logo" /></div> </div>
+  </section>
+
+  <!-- FOTO GRANDE DA REDE + ORIGEM AO LADO -->
+  <section class="v-secao">
+    <div class="v-container v-foto-origem">
+      <div class="v-foto"><img src="/vocare/vocareFoto.jpeg" alt="Rede Vocare" /></div>
+      <div>
+        <span class="v-pill">Sobre a nossa origem</span>
+        <p>
+          A Rede Vocare nasce da comunidade brasileira do <strong> Programa de Fortalecimento
+          da Função Pública na América Latina </strong>, iniciativa da Fundación Botín, que
+          conecta jovens de diversos países comprometidos com o fortalecimento das
+          instituições públicas.
+        </p>
+        <p>
+          A partir dessa experiência comum, participantes brasileiros passaram a se
+          organizar desde 2017 como comunidade, dando origem à Vocare.
+        </p>
+        <img src="/vocare/redbotin.png" alt="" class="v-origem-logo" />
+        <div class="v-hero__acoes">
+          <a href="https://fundacionbotin.org/programas/fortalecimiento-funcion-publica-america-latina/" class="v-btn v-btn--linha">Conhecer o programa</a>        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DADOS DE HOJE -->
+  <section class="v-secao v-secao--azul">
+    <div class="v-container">
+      <span class="v-pill v-pill--amarelo">Hoje</span>
+      <div class="v-numeros">
+        <div class="v-num">
+          <span class="v-num__valor" data-count={String(TOTAL_MEMBROS)}>0</span>
+          <span class="v-num__rot">membros e crescendo</span>
+        </div>
+        <div class="v-num__texto">
+          <p><strong>Uma rede multidisciplinar e comprometida</strong>, com perfis de economia, direito, relações internacionais, gestão pública, psicologia, arquitetura, comunicação, tecnologia e outras áreas.</p>
+          <p><strong>Com sólida experiência internacional</strong> em universidades, governos e instituições multilaterais na América Latina, Europa, Estados Unidos, África e Ásia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS + ONDE ATUAMOS (em lista) -->
+  <section class="v-secao">
+    <div class="v-container v-duas">
+      <div>
+        <span class="v-pill">Quem somos</span>
+        <h2>Fortalecer o setor público é também fortalecer as pessoas que escolhem trabalhar por ele.</h2>
+        <p class="v-suave">
+          A comunidade reúne pessoas que atuam em diferentes espaços do ecossistema
+          público e compartilham um compromisso comum: fortalecer instituições e
+          ampliar o impacto das políticas públicas no Brasil.
+        </p>
+      </div>
+      <div>
+        <h3 class="v-lista-titulo">Onde atuamos</h3>
+        <ul class="v-lista">
+          {areas.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUANTO REDE -->
+  <section class="v-secao v-secao--nuvem">
+    <div class="v-container v-duas">
+      <div>
+        <span class="v-pill">Enquanto rede</span>
+        <h2>Um espaço de conexão, colaboração e construção coletiva.</h2>
+        <p class="v-suave">Além das trajetórias individuais, promovemos iniciativas coletivas que fortalecem a comunidade e ampliam seu impacto.</p>
+      </div>
+      <ul class="v-lista">
+        {iniciativas.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROGRAMA ELA HOJE (nas cores do programa) -->
+  <section class="v-secao" id="programas">
+    <div class="v-container">
+      <span class="v-pill">Entre nossos projetos</span>
+      <a href="/elahojeamanha" class="prog-elahoje">
+        <div>
+          <span class="prog-elahoje__status">Edição 2026 em andamento</span>
+          <h2>Ela Hoje, Eu Amanhã</h2>
+          <p>Conecta jovens mulheres a servidoras públicas, combinando formação, mentoria e imersão na gestão pública.</p>
+        </div>
+        <span class="prog-elahoje__link">Acessar o programa →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <section class="v-secao v-fechamento">
+    <div class="v-container">
+      <h2>Como podemos construir isso juntos?</h2>
+      <p class="v-fechamento__texto">A Rede Vocare segue construindo pontes entre pessoas, ideias e iniciativas comprometidas com o interesse público.</p>
+      <div class="v-hero__acoes v-centro">
+        <a href="mailto:redevocare@gmail.com" class="v-btn v-btn--azul">redevocare@gmail.com</a>
+        <a href="/membros" class="v-btn v-btn--linha">Conheça a rede</a>
+      </div>
+    </div>
+  </section>
+</VocareBase>
+
+<script>
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const contar = (el) => {
+    const alvo = parseInt(el.dataset.count, 10);
+    if (reduzido || isNaN(alvo)) { el.textContent = el.dataset.count; return; }
+    const dur = 1200, ini = performance.now();
+    const passo = (now) => {
+      const p = Math.min((now - ini) / dur, 1);
+      el.textContent = String(Math.round(alvo * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const co = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { contar(e.target); co.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach((el) => co.observe(el));
+</script>
+
+<style>
+  .v-suave { color: var(--v-suave); }
+  .v-centro { justify-content: center; }
+  .v-pill--amarelo { background: var(--v-amarelo); color: var(--v-azul-tinta); }
+
+  /* Barra de avisos */
+  .avisos { background: var(--v-azul-tinta); color: #fff; }
+  .avisos__linha { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 0.6rem 0; }
+  .aviso { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #fff; font-size: 0.9rem; }
+  .aviso__pill { font-family: var(--v-fonte-titulo); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(255,255,255,0.18); color: #fff; padding: 0.2rem 0.7rem; border-radius: 999px; }
+  .aviso__pill.is-aberto { background: var(--v-verde); }
+  .aviso__prog { font-weight: 700; }
+  .aviso__info { color: #c3ccec; }
+
+  /* Hero */
+  .v-hero { background: var(--v-azul); color: #fff; padding: clamp(3rem, 8vw, 6rem) 0; overflow: hidden; }
+  .v-hero__grade { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2rem; align-items: center; }
+  .v-hero h1 { color: #fff; }
+  .v-hero__texto { font-size: 1.2rem; color: #d7def5; max-width: 52ch; margin: 1.5rem 0; }
+  .v-hero__acoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .v-hero__marca { display: grid; place-items: center; }
+
+  /* Foto + origem */
+  .v-foto-origem { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+  .v-foto { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--v-nuvem); }
+  .v-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .v-foto-origem p { color: var(--v-suave); }
+
+  .v-origem-logo { height: 90px; width: auto; display: block; margin: 0.5rem auto 1.5rem; }
+    /* Duas colunas */
+  .v-duas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+
+  /* Listas */
+  .v-lista-titulo { font-family: var(--v-fonte-titulo); color: var(--v-azul-tinta); margin-bottom: 0.75rem; }
+  .v-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .v-lista li { padding: 0.7rem 1rem 0.7rem 2rem; background: var(--v-nuvem); border-radius: 10px; position: relative; font-weight: 600; }
+  .v-lista li::before { content: '●'; position: absolute; left: 0.9rem; color: var(--v-verde); }
+
+  /* Números */
+  .v-secao--azul { background: var(--v-azul); color: #fff; }
+  .v-secao--nuvem { background: var(--v-nuvem); }
+  .v-numeros { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; margin-top: 1rem; }
+  .v-num__valor { font-family: var(--v-fonte-titulo); font-weight: 700; font-size: clamp(4rem, 12vw, 7rem); line-height: 0.9; color: var(--v-amarelo); display: block; }
+  .v-num__rot { color: #d7def5; font-size: 1.1rem; }
+  .v-num__texto p { color: #d7def5; }
+  .v-num__texto strong { color: var(--v-amarelo); }
+
+  /* Card do programa nas cores do Ela Hoje */
+  .prog-elahoje {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 1.5rem; text-decoration: none;
+    background: linear-gradient(135deg, #6a4fb6, #e8397c); color: #fff;
+    border-radius: 20px; padding: clamp(1.75rem, 4vw, 2.75rem);
+    transition: transform 0.15s ease;
+  }
+  .prog-elahoje:hover { transform: translateY(-4px); }
+  .prog-elahoje h2 { color: #fff; margin: 0.5rem 0 0.4rem; }
+  .prog-elahoje p { color: #ffe5f0; margin: 0; max-width: 52ch; }
+  .prog-elahoje__status { font-family: var(--v-fonte-titulo); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #ffd7e6; }
+  .prog-elahoje__link { font-family: var(--v-fonte-titulo); font-weight: 700; white-space: nowrap; }
+
+  /* Fechamento */
+  .v-fechamento { background: var(--v-nuvem); text-align: center; }
+  .v-fechamento__texto { max-width: 55ch; margin: 0 auto 2rem; font-size: 1.15rem; color: var(--v-suave); }
+
+  @media (max-width: 760px) {
+    .v-hero__grade { grid-template-columns: 1fr; }
+    .v-hero__marca { order: -1; }
+       .v-hero__logo { width: 200px; max-width: 80%; height: auto; }
+    .v-foto-origem, .v-duas { grid-template-columns: 1fr; }
+    .v-numeros { grid-template-columns: 1fr; }
+  }
+</style>

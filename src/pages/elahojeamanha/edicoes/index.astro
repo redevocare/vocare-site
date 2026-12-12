@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/ProgramaBase.astro';
+
+const edicoes = (await getCollection('edicoes')).sort(
+  (a, b) => b.data.ano - a.data.ano,
+);
+const rotuloStatus: Record<string, string> = {
+  aberta: 'Inscrições abertas',
+  em_andamento: 'Em andamento',
+  concluida: 'Concluída',
+};
+---
+
+<Base titulo="Edições" descricao="Cada edição do programa, ano a ano.">
+  <section class="topo">
+    <div class="container">
+      <p class="olho olho--claro">O programa, ano a ano</p>
+      <h1>Edições</h1>
+      <p class="topo__texto">
+        Um acervo que cresce a cada ciclo com as turmas, as mentoras, os produtos e as histórias
+        produtos de cada edição.
+      </p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container grade grade--2">
+      {edicoes.map((e) => (
+        <a href={`/elahojeamanha/edicoes/${e.id}`} class={`card-edicao card-edicao--${e.data.status}`}>
+          <span class={`selo selo--${e.data.status} selo--sobre-claro`}>
+            {rotuloStatus[e.data.status]}
+          </span>
+          <h2>{e.data.titulo}</h2>
+          <p>{e.data.resumo}</p>
+          <span class="card-edicao__link">Ver edição →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .topo { background: var(--roxo); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .olho--claro { color: #ffc7de; }
+  .topo__texto { color: #e4dff5; max-width: 50ch; font-size: 1.1rem; }
+
+  .card-edicao {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border-radius: var(--raio); padding: 2rem;
+    border-top: 6px solid var(--roxo);
+    transition: transform 0.15s ease;
+  }
+  .card-edicao:hover { transform: translateY(-4px); }
+  .card-edicao--aberta { border-top-color: var(--pink); }
+  .card-edicao--concluida { border-top-color: var(--roxo); }
+  .card-edicao h2 { margin-top: 0.75rem; color: var(--roxo); }
+  .card-edicao p { color: var(--texto-suave); }
+  .card-edicao__link { font-family: var(--fonte-titulo); font-weight: 600; color: var(--pink); }
+
+  .selo--sobre-claro { background: var(--roxo); }
+  .card-edicao--aberta .selo { background: var(--pink); }
+</style>

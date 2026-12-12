@@ -1,0 +1,202 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  # ─────────── PROGRAMA ───────────
+  - name: edicoes
+    label: Edições do programa
+    type: collection
+    path: src/content/edicoes
+    filename: '{fields.ano}.md'
+    view:
+      fields: [titulo, ano, status]
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: ano, label: Ano, type: number }
+      - name: status
+        label: Status
+        type: select
+        options:
+          values:
+            - { value: aberta, label: Inscrições abertas }
+            - { value: em_andamento, label: Em andamento }
+            - { value: concluida, label: Concluída }
+      - { name: resumo, label: Resumo, type: text }
+      - { name: inscricoesAte, label: Inscrições até, type: date }
+      - { name: proximaTurma, label: 'Próxima turma (texto do aviso)', type: string }
+      - { name: formularioUrl, label: Link do formulário de inscrição, type: string }
+      - { name: videoYoutube, label: Vídeo do YouTube (link), type: string }
+      - { name: livroTitulo, label: Título do livro da edição, type: string }
+      - { name: livroUrl, label: Link do livro da edição, type: string }
+      - { name: destaque, label: Destaque, type: boolean, default: false }
+      - name: numeros
+        label: Números da edição
+        type: object
+        list: true
+        fields:
+          - { name: valor, label: Valor, type: string }
+          - { name: rotulo, label: Rótulo, type: string }
+      - { name: body, label: Texto da página, type: rich-text }
+
+  - name: participantes
+    label: Participantes, mentoras e professoras
+    type: collection
+    path: src/content/participantes
+    view:
+      fields: [nome, papel, edicao, uf]
+    fields:
+      - { name: nome, label: Nome, type: string }
+      - { name: cidade, label: Cidade, type: string }
+      - { name: uf, label: UF, type: string }
+      - { name: edicao, label: Edição (ex. 2025), type: string }
+      - name: papel
+        label: Papel
+        type: select
+        options:
+          values: [participante, mentora, professora]
+      - { name: formacao, label: Formação / tema, type: string }
+      - { name: atuacao, label: Atuação, type: text }
+      - { name: frase, label: Depoimento (frase), type: text }
+      - { name: conquista, label: Conquista, type: text }
+      - { name: foto, label: Foto, type: image }
+      - { name: linkedin, label: LinkedIn, type: string }
+      - { name: destaque, label: Destaque na home, type: boolean, default: false }
+
+  - name: historias
+    label: Conteúdos (blog)
+    type: collection
+    path: src/content/historias
+    view:
+      fields: [titulo, data, categoria]
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: resumo, label: Resumo, type: text }
+      - { name: data, label: Data, type: date }
+      - { name: autor, label: Autor, type: string }
+      - { name: autorFoto, label: Foto do autor, type: image }
+      - { name: capa, label: Imagem de capa, type: image }
+      - name: categoria
+        label: Categoria
+        type: select
+        options:
+          values: [Bastidores, Trajetórias, Ideias, Avisos]
+      - { name: destaque, label: Destaque, type: boolean, default: false }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: livro
+    label: Livro
+    type: file
+    path: src/data/livro.json
+    fields:
+      - name: status
+        label: Status
+        type: select
+        options:
+          values:
+            - { value: em_producao, label: Em produção }
+            - { value: disponivel, label: Disponível }
+      - { name: titulo, label: Título, type: string }
+      - { name: subtitulo, label: Subtítulo, type: string }
+      - { name: descricao, label: Descrição, type: text }
+      - { name: capa, label: Capa, type: image }
+      - { name: linkLeitura, label: Link para ler, type: string }
+      - { name: linkCompra, label: Link para comprar, type: string }
+      - { name: chamada, label: Chamada (ex. "Lançamento em 2026"), type: string }
+
+  # ─────────── VOCARE ───────────
+  - name: membros
+    label: Membros da rede
+    type: file
+    path: src/data/membros.json
+    fields:
+      - name: membros
+        label: Membros
+        type: object
+        list: true
+        fields:
+          - { name: id, label: ID (único, sem espaços), type: string }
+          - { name: nome, label: Nome, type: string }
+          - { name: diretoria, label: Diretoria executiva, type: boolean, default: false }
+          - { name: edicao, label: Edição (ex. "6ª edição · 2015"), type: string }
+          - name: setor
+            label: Setor
+            type: select
+            required: false
+            options:
+              values:
+                - Setor público
+                - Organismos internacionais
+                - Terceiro setor
+                - Academia
+                - Setor privado
+          - { name: area, label: Área de atuação, type: string }
+          - { name: uf, label: UF / país, type: string }
+          - { name: atuacao, label: Atuação, type: text }
+          - { name: bio, label: Mini-bio, type: text }
+          - { name: foto, label: Foto, type: image }
+          - { name: linkedin, label: LinkedIn, type: string }
+
+  - name: destaques
+    label: Destaques da rede
+    type: collection
+    path: src/content/destaques
+    view:
+      fields: [titulo, data]
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: texto, label: 'Texto (para citar alguém, escreva [[id-do-membro]] no meio do texto)', type: text }
+      - { name: data, label: Data, type: date }
+      - { name: imagem, label: Imagem, type: image }
+      - { name: link, label: Link externo (opcional), type: string }
+      - { name: destaque, label: Destaque, type: boolean, default: false }
+
+  - name: linhadotempo
+    label: Linha do tempo (projetos)
+    type: collection
+    path: src/content/linhadotempo
+    view:
+      fields: [titulo, periodo]
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: periodo, label: 'Período (texto, ex. "2019")', type: string }
+      - { name: data, label: Data (para ordenar), type: date }
+      - { name: texto, label: Texto, type: text }
+      - { name: imagem, label: Imagem, type: image }
+      - { name: link, label: Link (opcional), type: string }
+      - { name: destaque, label: Destaque, type: boolean, default: false }
+
+  - name: parceiros
+    label: Parceiros e apoiadores
+    type: file
+    path: src/data/parceiros.json
+    fields:
+      - name: parceiros
+        label: Parceiros
+        type: object
+        list: true
+        fields:
+          - { name: id, label: ID, type: string }
+          - { name: nome, label: Nome, type: string }
+          - name: tipo
+            label: Tipo
+            type: select
+            options:
+              values: [realizacao, apoio, parceiro]
+          - { name: url, label: Site, type: string }
+          - { name: logo, label: Logo, type: image }
+
+  - name: avisos
+    label: Avisos da home (Vocare)
+    type: file
+    path: src/data/avisos.json
+    fields:
+      - name: avisos
+        label: Avisos
+        type: object
+        list: true
+        fields:
+          - { name: programa, label: Programa, type: string }
+          - { name: aberto, label: Inscrições abertas?, type: boolean, default: false }
+          - { name: info, label: Informação, type: string }
+          - { name: href, label: Link, type: string }

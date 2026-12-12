@@ -1,0 +1,40 @@
+{
+  "parceiros": [
+    {
+      "id": "botin",
+      "nome": "Fundación Botín",
+      "tipo": "apoio",
+      "logo": "/parceiros/botin.png"
+    },
+    {
+      "id": "pessoas-a-frente",
+      "nome": "Movimento Pessoas à Frente",
+      "tipo": "parceiro",
+      "logo": "/parceiros/movimento.webp"
+    },
+    {
+      "id": "elas-no-poder",
+      "nome": "Elas no Poder",
+      "tipo": "parceiro",
+      "logo": "/parceiros/elasnopoder.svg"
+    },
+    {
+      "id": "quero-voce-eleita",
+      "nome": "Quero Você Eleita",
+      "tipo": "parceiro",
+      "logo": "/parceiros/quero-voce-eleita.png"
+    },
+    {
+      "id": "clp",
+      "nome": "Centro de Liderança Pública",
+      "tipo": "parceiro",
+      "logo": "/parceiros/clp.png"
+    },
+    {
+      "id": "clp",
+      "nome": "Instituto Aleias",
+      "tipo": "parceiro",
+      "logo": "/parceiros/clp.png"
+    }
+  ]
+}

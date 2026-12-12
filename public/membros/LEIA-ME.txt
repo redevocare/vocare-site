@@ -1,0 +1,9 @@
+Fotos dos membros da Rede Vocare.
+
+Coloque as imagens aqui (ex.: waleska-ribeiro.jpg) e, em
+src/data/membros.json, adicione o campo "foto" na pessoa:
+
+  "foto": "/membros/waleska-ribeiro.jpg"
+
+Dica: use imagens quadradas (ex.: 400x400px) — o avatar é redondo.
+Sem "foto", aparecem as iniciais coloridas automaticamente.

@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/ProgramaBase.astro';
+
+const parceiros = await getCollection('parceiros');
+
+const provas = [
+  { valor: '2', rotulo: 'edições realizadas' },
+  { valor: '20', rotulo: 'jovens por edição' },
+  { valor: '+50', rotulo: 'servidoras envolvidas' },
+];
+
+const oferta = [
+  '30 horas de formação com servidoras públicas',
+  '4 horas de mentoria individual',
+  'Produção de um livro com histórias de mulheres no setor público',
+];
+
+const modos = [
+  { id: 'mentora', titulo: 'Servidoras e redes de servidoras', texto: 'Contribuem compartilhando suas trajetórias como professoras ou mentoras do programa.', cta: 'Quero ser mentora',  href: 'https://forms.gle/MoxA1zsPqpMNvoiy5' },
+  { id: 'institucional', titulo: 'Organizações e pessoas da causa', texto: 'Fortalecem a iniciativa por meio de apoio institucional ou de recursos para as edições.', cta: 'Quero apoiar', href: '#contato' },
+];
+---
+
+<Base titulo="Apoie" descricao="Apoie o programa que abre caminhos para mulheres no setor público.">
+  <section class="apoie-topo">
+    <div class="container">
+      <p class="olho olho--claro">Junte-se a nós</p>
+      <h1>Abra mais caminhos para mulheres no setor público.</h1>
+      <p class="apoie-topo__texto">
+        Seu apoio forma jovens líderas, fortalece uma rede e amplia a representação
+        de mulheres onde as decisões acontecem.
+      </p>
+      <ul class="provas">
+        {provas.map((p) => (
+          <li><strong>{p.valor}</strong> <span>{p.rotulo}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <p class="olho">Duas formas de apoiar</p>
+      <div class="grade grade--2" style="margin-top:1.5rem">
+        {modos.map((m) => (
+          <div class="card modo" id={m.id}>
+            <h2>{m.titulo}</h2>
+            <p>{m.texto}</p>
+            <a href={m.href} class="btn btn--principal">{m.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao--oferta">
+    <div class="container">
+      <p class="olho">O que uma edição entrega</p>
+      <ul class="oferta">
+        {oferta.map((o) => <li>{o}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {/* Organizações que já apoiaram (movido da home) */}
+  <section class="secao">
+    <div class="container">
+      <p class="olho">Organizações que já apoiaram</p>
+      <h2>Quem já construiu com a gente</h2>
+      <div class="apoiadores">
+        {parceiros.map((p) => (
+          <div class="apoiador" title={p.data.nome}>
+            {p.data.logo
+              ? <img class="apoiador__logo" src={p.data.logo} alt={p.data.nome} />
+              : <span class="apoiador__logo" aria-hidden="true">logo</span>}
+            <span class="apoiador__nome">{p.data.nome}</span>
+          </div>
+        ))}
+      </div>
+      <p class="nota">Organizações que já nos apoiaram ou estiveram com a gente em encontros.</p>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato">
+    <div class="container">
+      <h2>Vamos conversar</h2>
+      <p class="contato__texto">Conte pra gente como você quer apoiar. Respondemos rápido.</p>
+      <div class="acoes-centro">
+        <a class="btn btn--claro" href="https://wa.me/5554996599487">Falar no WhatsApp</a>
+        <a class="btn btn--secundario-esc" href="mailto:elahojeamanha@gmail.com">Enviar e-mail</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.logo-slot img, .apoiador__logo { max-height: 48px; max-width: 100%; width: auto; object-fit: contain; }
+  .apoie-topo { background: var(--roxo); color: #fff; padding: clamp(2.5rem, 7vw, 5rem) 0; }
+  .olho--claro { color: #ffc7de; }
+  .apoie-topo__texto { color: #e4dff5; max-width: 55ch; font-size: 1.2rem; margin-block: 1rem 1.75rem; }
+
+  /* Números compactos em pílulas */
+  .provas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .provas li { background: rgba(255,255,255,0.14); border-radius: 999px; padding: 0.45rem 1.1rem; display: inline-flex; align-items: baseline; gap: 0.4rem; }
+  .provas strong { font-family: var(--fonte-titulo); font-size: 1.4rem; color: #fff; }
+  .provas span { color: #e4dff5; }
+
+  .modo h2 { color: var(--roxo); font-size: 1.5rem; }
+  .modo p { color: var(--texto-suave); }
+
+  .secao--oferta { background: var(--lavanda-2); }
+  .oferta { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+  .oferta li { background: #fff; border-radius: var(--raio-sm); padding: 1rem 1.25rem; font-weight: 600; color: var(--roxo); }
+  .oferta li::before { content: '✦ '; color: var(--pink); }
+
+  .apoiadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .apoiador { border: 1px dashed #d7d2ea; border-radius: var(--raio); padding: 1.25rem; text-align: center; }
+  .apoiador__logo { display: grid; place-items: center; height: 56px; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; background: var(--lavanda-2); border-radius: 8px; margin-bottom: 0.6rem; }
+  .apoiador__nome { font-weight: 600; color: var(--roxo); font-size: 0.9rem; }
+  .nota { color: var(--texto-suave); font-size: 0.85rem; margin-top: 1rem; }
+
+  .contato { background: var(--pink); color: #fff; text-align: center; }
+  .contato__texto { color: #ffe5f0; font-size: 1.15rem; margin-bottom: 2rem; }
+  .acoes-centro { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn--secundario-esc { background: transparent; color: #fff; border: 2px solid #fff; border-radius: 999px; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.05rem; padding: 0.85rem 1.6rem; text-decoration: none; display: inline-flex; align-items: center; }
+  .btn--secundario-esc:hover { background: #fff; color: var(--pink); }
+</style>

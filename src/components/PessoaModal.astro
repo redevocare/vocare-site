@@ -1,0 +1,70 @@
+---
+// Inclua UMA vez por página. Conecta-se a todos os .pessoa-card da página.
+---
+<dialog id="pessoa-modal" class="pessoa-modal" aria-labelledby="pm-nome">
+  <button class="pessoa-modal__fechar" id="pm-fechar" aria-label="Fechar">×</button>
+  <span class="pessoa-modal__papel" id="pm-papel"></span>
+  <h3 id="pm-nome"></h3>
+  <p class="pessoa-modal__meta" id="pm-meta"></p>
+  <p class="pessoa-modal__atuacao" id="pm-atuacao"></p>
+  <div class="pessoa-modal__conquista" id="pm-conquista-box" hidden>
+    <span>Depois do programa</span>
+    <p id="pm-conquista"></p>
+  </div>
+  <blockquote class="pessoa-modal__frase" id="pm-frase-box" hidden>
+    <p id="pm-frase"></p>
+  </blockquote>
+  <a class="btn btn--secundario" id="pm-linkedin" href="#" hidden rel="noopener">Ver no LinkedIn</a>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('pessoa-modal');
+  const put = (id, txt) => { document.getElementById(id).textContent = txt || ''; };
+  const rotuloPapel = (p) =>
+    p === 'mentora' ? 'Mentora' : p === 'professora' ? 'Professora' : p === 'participante' ? 'Participante' : '';
+
+  document.querySelectorAll('.pessoa-card').forEach((c) =>
+    c.addEventListener('click', () => {
+      const d = c.dataset;
+      const papel = [rotuloPapel(d.papel), d.edicao && `Edição ${d.edicao}`].filter(Boolean).join(' · ');
+      put('pm-papel', papel);
+      put('pm-nome', d.nome);
+      put('pm-meta', d.meta);
+      put('pm-atuacao', d.atuacao);
+
+      const conqBox = document.getElementById('pm-conquista-box');
+      if (d.conquista) { put('pm-conquista', d.conquista); conqBox.hidden = false; } else conqBox.hidden = true;
+
+      const fraseBox = document.getElementById('pm-frase-box');
+      if (d.frase) { put('pm-frase', `“${d.frase}”`); fraseBox.hidden = false; } else fraseBox.hidden = true;
+
+      const link = document.getElementById('pm-linkedin');
+      if (d.linkedin) { link.href = d.linkedin; link.hidden = false; } else link.hidden = true;
+
+      dlg.showModal();
+    }),
+  );
+  document.getElementById('pm-fechar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>
+
+<style>
+  .pessoa-modal {
+    border: none; border-radius: 18px; padding: 2rem; max-width: 480px;
+    width: calc(100% - 2rem); color: var(--texto);
+  }
+  .pessoa-modal::backdrop { background: rgba(42,32,80,0.5); }
+  .pessoa-modal__fechar {
+    position: absolute; top: 0.9rem; right: 1rem; border: none; background: none;
+    font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--texto-suave);
+  }
+  .pessoa-modal__papel { font-family: var(--fonte-titulo); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pink); }
+  .pessoa-modal h3 { color: var(--roxo); margin: 0.35rem 0 0.15rem; }
+  .pessoa-modal__meta { color: var(--texto-suave); margin: 0 0 0.5rem; }
+  .pessoa-modal__atuacao { font-weight: 600; margin: 0 0 1rem; }
+  .pessoa-modal__conquista { background: var(--lavanda-2); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .pessoa-modal__conquista span { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--coral); }
+  .pessoa-modal__conquista p { margin: 0.35rem 0 0; }
+  .pessoa-modal__frase { margin: 0 0 1rem; padding: 0; border: 0; }
+  .pessoa-modal__frase p { font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.2rem; line-height: 1.3; color: var(--roxo); margin: 0; }
+</style>

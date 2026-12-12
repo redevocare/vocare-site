@@ -1,0 +1,37 @@
+---
+import LogoVocare from '@components/LogoVocare.astro';
+---
+<header class="vh">
+  <div class="v-container vh__linha">
+    <a href="/" class="vh__marca" aria-label="Rede Vocare — início">
+    <img src="/vocare/vocare horizontal logo  (3).png" alt="Rede Vocare" class="vh__logo" />
+    </a>
+    <nav class="vh__nav" aria-label="Navegação Vocare">
+      <a href="/#sobre">A Vocare</a>
+      <a href="/membros">Membros</a>
+      <a href="/linha-do-tempo">História</a>
+      <a href="/elahojeamanha" class="vh__prog">Ela Hoje, Eu Amanhã</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .vh { background: #fff; border-bottom: 1px solid #e7ebf6; }
+  .vh__linha { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0; }
+  .vh__marca { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .vh__marca span {
+    font-family: var(--v-fonte-titulo); font-weight: 700; font-size: 1.6rem;
+    color: var(--v-azul); letter-spacing: -0.01em;
+  }
+  .vh__logo { height: 38px; width: auto; }
+  .vh__nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); font-weight: 700; font-family: var(--v-fonte-titulo); }
+  .vh__nav a { text-decoration: none; color: var(--v-azul-tinta); }
+  .vh__nav a:hover { color: var(--v-verde); }
+  .vh__prog { background: deeppink; color: #fff !important; padding: 0.45rem 1.1rem; border-radius: 999px; }
+  .vh__prog:hover { background: var(--v-azul-escuro); }
+  @media (max-width: 560px) {
+    .vh__marca span { font-size: 1.3rem; }
+    .vh__nav { gap: 0.85rem; font-size: 0.92rem; }
+      
+  }
+</style>

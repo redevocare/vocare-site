@@ -1,0 +1,209 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@layouts/ProgramaBase.astro';
+import PessoaCard from '@components/PessoaCard.astro';
+import PessoaModal from '@components/PessoaModal.astro';
+
+export async function getStaticPaths() {
+  const edicoes = await getCollection('edicoes');
+  return edicoes.map((e) => ({ params: { slug: e.id }, props: { edicao: e } }));
+}
+
+const { edicao } = Astro.props;
+const { Content } = await render(edicao);
+
+const pessoas = await getCollection('participantes');
+const turma = pessoas.filter((p) => p.data.edicao === edicao.id);
+const participantes = turma.filter((p) => p.data.papel === 'participante');
+const mentoras = turma.filter((p) => p.data.papel === 'mentora');
+const professoras = turma.filter((p) => p.data.papel === 'professora');
+const temDepo = turma.some((p) => p.data.frase);
+
+const rotuloStatus: Record<string, string> = {
+  aberta: 'Inscrições abertas',
+  em_andamento: 'Em andamento',
+  concluida: 'Concluída',
+};
+const galFiles = import.meta.glob('/src/galeria/**/*.{jpg,jpeg,png,webp,svg,JPG,JPEG,PNG,WEBP}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const fotosEdicao = Object.entries(galFiles)
+  .filter(([p]) => p.includes(`/galeria/${edicao.id}/`))
+  .map(([, url]) => url);
+
+// Extrai o ID do YouTube de um link ou aceita o ID puro.
+const ytId = (v?: string) => {
+  if (!v) return '';
+  const m = v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : v;
+};
+const videoId = ytId(edicao.data.videoYoutube);
+---
+
+<Base titulo={edicao.data.titulo} descricao={edicao.data.resumo}>
+  <section class="cabec-ed">
+    <div class="container">
+      <span class={`selo selo--${edicao.data.status}`}>{rotuloStatus[edicao.data.status]}</span>
+      <h1>{edicao.data.titulo}</h1>
+      <p class="cabec-ed__resumo">{edicao.data.resumo}</p>
+
+      {edicao.data.numeros.length > 0 && (
+        <ul class="numeros-compactos">
+          {edicao.data.numeros.map((n) => (
+            <li><strong>{n.valor}</strong> <span>{n.rotulo}</span></li>
+          ))}
+        </ul>
+      )}
+
+      {edicao.data.status === 'aberta' && edicao.data.formularioUrl && (
+        <a class="btn btn--claro cabec-ed__cta" href={edicao.data.formularioUrl}>Inscreva-se</a>
+      )}
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container prosa"><Content /></div>
+  </section>
+
+    {/* Vídeo do YouTube — a seção só aparece quando houver link */}
+  {videoId && (
+    <section class="secao secao--video">
+      <div class="container">
+        <p class="olho">Vídeo da edição</p>
+        <div class="video">
+          <iframe
+            src={`https://www.youtube.com/embed/${videoId}`}
+            title={`Vídeo da ${edicao.data.titulo}`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {fotosEdicao.length > 0 && (
+    <section class="secao secao--galeria">
+      <div class="container">
+        <div class="secao__cabec">
+          <div><p class="olho">Galeria</p><h2>Momentos desta edição</h2></div>
+          <div class="galeria__nav">
+            <button class="galeria__btn" data-dir="-1" aria-label="Anterior">←</button>
+            <button class="galeria__btn" data-dir="1" aria-label="Próximo">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="galeria__track" id="galeria">
+        {fotosEdicao.map((src) => (
+          <div class="galeria__item"><img src={src} alt="" loading="lazy" /></div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {(participantes.length + mentoras.length + professoras.length) > 0 && temDepo && (
+    <p class="legenda container">❝ depoimento — clique na pessoa para ler</p>
+  )}
+
+  {participantes.length > 0 && (
+    <section class="secao secao--turma">
+      <div class="container">
+        <p class="olho">A turma</p>
+        <h2>Quem participou desta edição</h2>
+        <div class="pessoas-grade">
+          {participantes.map((p) => <PessoaCard pessoa={{ ...p.data }} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {mentoras.length > 0 && (
+    <section class="secao">
+      <div class="container">
+        <p class="olho">Mentoras</p>
+        <h2>Quem acompanhou de perto</h2>
+        <div class="pessoas-grade">
+          {mentoras.map((p) => <PessoaCard pessoa={{ ...p.data }} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {professoras.length > 0 && (
+    <section class="secao secao--claro">
+      <div class="container">
+        <p class="olho">Professoras</p>
+        <h2>Quem trouxe as diferentes perspectivas</h2>
+        <div class="pessoas-grade">
+          {professoras.map((p) => <PessoaCard pessoa={{ ...p.data }} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <PessoaModal />
+
+  <p class="voltar container"><a href="/elahojeamanha/edicoes">← Todas as edições</a></p>
+</Base>
+
+<style>
+
+  .secao--galeria { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .secao__cabec { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .galeria__nav { display: flex; gap: 0.5rem; }
+  .galeria__btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--roxo); background: #fff; color: var(--roxo); font-size: 1.2rem; cursor: pointer; }
+  .galeria__btn:hover { background: var(--roxo); color: #fff; }
+  .galeria__track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 0; scrollbar-width: none; }
+  .galeria__track::-webkit-scrollbar { display: none; }
+  .galeria__item { flex: 0 0 min(340px, 78%); scroll-snap-align: start; aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; background: var(--lavanda-2); }
+  .galeria__item img { width: 100%; height: 100%; object-fit: cover; }
+  .secao--claro { background: var(--lavanda-2); }
+  .galeria-ed { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .galeria-ed__item { margin: 0; }
+  .galeria-ed__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio); display: block; }
+  .cabec-ed { background: var(--roxo); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .cabec-ed__resumo { color: #e4dff5; max-width: 55ch; font-size: 1.15rem; margin-block: 1rem 1.5rem; }
+
+  .numeros-compactos {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .numeros-compactos li {
+    background: rgba(255,255,255,0.14); border-radius: 999px; padding: 0.4rem 1rem;
+    font-size: 0.95rem; display: inline-flex; gap: 0.4rem; align-items: baseline;
+  }
+  .numeros-compactos strong { font-family: var(--fonte-titulo); font-size: 1.25rem; color: #fff; }
+  .numeros-compactos span { color: #e4dff5; }
+
+  .prosa { max-width: 68ch; }
+  .prosa :global(h2) { color: var(--roxo); }
+  .prosa :global(ul) { padding-left: 1.2rem; }
+
+  .secao--video { padding-top: 0; }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video--vazio { display: grid; place-items: center; background: var(--lavanda-2); color: var(--texto-suave); text-align: center; padding: 2rem; }
+  .video--vazio code { background: #fff; padding: 0.1rem 0.4rem; border-radius: 6px; }
+
+  .legenda { display: block; color: var(--pink); font-weight: 600; font-size: 0.9rem; margin: 0 auto; padding-top: 1rem; }
+
+  .secao--turma { background: var(--lavanda); }
+  .secao--claro { background: var(--lavanda-2); }
+  .pessoas-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.1rem; margin-top: 2rem; }
+
+  .voltar { display: block; padding-bottom: 3rem; }
+  .voltar a { color: var(--roxo); font-weight: 600; }
+</style>
+
+<script>
+  const track = document.getElementById('galeria');
+  document.querySelectorAll('.galeria__btn').forEach((b) =>
+    b.addEventListener('click', () => {
+      const dir = Number(b.dataset.dir);
+      track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' });
+    }),
+  );
+</script>

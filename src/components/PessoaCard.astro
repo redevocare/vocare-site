@@ -1,0 +1,63 @@
+---
+interface Pessoa {
+  nome: string;
+  cidade?: string;
+  uf?: string;
+  formacao?: string;
+  atuacao?: string;
+  frase?: string;
+  conquista?: string;
+  foto?: string;
+  linkedin?: string;
+  papel?: string;
+  edicao?: string;
+}
+interface Props { pessoa: Pessoa; }
+const { pessoa: p } = Astro.props;
+
+const iniciais = p.nome.split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
+const meta = [p.cidade && `${p.cidade}${p.uf ? ` (${p.uf})` : ''}`, p.formacao].filter(Boolean).join(' · ');
+---
+<button
+  class="pessoa-card"
+  data-nome={p.nome}
+  data-uf={(p.uf ?? '').toUpperCase()}
+  data-meta={meta}
+  data-atuacao={p.atuacao ?? ''}
+  data-frase={p.frase ?? ''}
+  data-conquista={p.conquista ?? ''}
+  data-linkedin={p.linkedin ?? ''}
+  data-papel={p.papel ?? ''}
+  data-edicao={p.edicao ?? ''}
+  aria-haspopup="dialog"
+>
+  <span class="pessoa-card__avatar">
+    {p.foto ? <img src={p.foto} alt={p.nome} /> : <span>{iniciais}</span>}
+  </span>
+  <span class="pessoa-card__nome">{p.nome}</span>
+  {meta && <span class="pessoa-card__meta">{meta}</span>}
+  {p.frase && <span class="pessoa-card__depo" aria-hidden="true">❝ depoimento</span>}
+</button>
+
+<style>
+  .pessoa-card {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 0.5rem; background: #fff; border: 1px solid #ece9f6; border-radius: 16px;
+    padding: 1.4rem 1rem; cursor: pointer; font-family: inherit; width: 100%;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .pessoa-card:hover { transform: translateY(-4px); border-color: var(--pink); box-shadow: 0 8px 20px rgba(106,79,182,0.12); }
+  .pessoa-card:focus-visible { outline: 3px solid var(--roxo); outline-offset: 2px; }
+  .pessoa-card__avatar {
+    width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center;
+    overflow: hidden; background: var(--roxo); color: #fff;
+    font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.7rem;
+  }
+  .pessoa-card__avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .pessoa-card__nome { font-family: var(--fonte-titulo); font-weight: 600; color: var(--roxo); }
+  .pessoa-card__meta { color: var(--texto-suave); font-size: 0.85rem; }
+  .pessoa-card__depo {
+    font-size: 0.72rem; font-weight: 700; color: var(--pink);
+    background: #fff0f5; padding: 0.2rem 0.6rem; border-radius: 999px;
+  }
+</style>

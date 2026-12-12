@@ -1,0 +1,77 @@
+---
+import VocareBase from '@layouts/VocareBase.astro';
+import { getCollection } from 'astro:content';
+
+// Linha do tempo: do mais antigo ao mais recente
+const itens = (await getCollection('linhadotempo')).sort(
+  (a, b) => a.data.data.getTime() - b.data.data.getTime(),
+);
+---
+
+<VocareBase titulo="Linha do tempo" descricao="A trajetória e os projetos da Rede Vocare ao longo do tempo.">
+  <section class="v-topo">
+    <div class="v-container">
+      <span class="v-pill v-pill--amarelo">Nossa história</span>
+      <h1>A trajetória da Vocare</h1>
+      <p class="v-topo__texto">
+        Projetos, marcos e iniciativas da rede ao longo dos anos.
+      </p>
+    </div>
+  </section>
+
+  <section class="v-secao">
+    <div class="v-container">
+      {itens.length === 0 ? (
+        <p class="v-vazio">Em breve, a linha do tempo da Vocare.</p>
+      ) : (
+        <ol class="linha">
+          {itens.map((it) => (
+            <li class={`linha__item ${it.data.destaque ? 'is-destaque' : ''}`}>
+              <div class="linha__marca"><span class="linha__periodo">{it.data.periodo}</span></div>
+              <div class="linha__card">
+                {it.data.imagem && (
+                  <div class="linha__img"><img src={it.data.imagem} alt={it.data.titulo} loading="lazy" /></div>
+                )}
+                <div class="linha__corpo">
+                  <h3>{it.data.titulo}</h3>
+                  <p>{it.data.texto}</p>
+                  {it.data.link && <a href={it.data.link} class="linha__link">Saiba mais →</a>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </section>
+</VocareBase>
+
+<style>
+  .v-topo { background: var(--v-azul); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .v-topo h1 { color: #fff; }
+  .v-topo__texto { color: #d7def5; max-width: 55ch; font-size: 1.1rem; }
+  .v-vazio { color: var(--v-suave); }
+
+  .linha { list-style: none; margin: 0; padding: 0; position: relative; }
+  .linha::before { content: ''; position: absolute; left: 110px; top: 0; bottom: 0; width: 2px; background: #e7ebf6; }
+  .linha__item { display: grid; grid-template-columns: 120px 1fr; gap: 1.5rem; margin-bottom: 1.75rem; position: relative; }
+  .linha__marca { text-align: right; padding-top: 0.6rem; position: relative; }
+  .linha__marca::after { content: ''; position: absolute; right: -11px; top: 0.85rem; width: 14px; height: 14px; border-radius: 50%; background: var(--v-verde); border: 3px solid #fff; }
+  .is-destaque .linha__marca::after { background: var(--v-amarelo); }
+  .linha__periodo { font-family: var(--v-fonte-titulo); font-weight: 700; color: var(--v-azul); font-size: 1.05rem; }
+  .linha__card { background: #fff; border: 1px solid #e7ebf6; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .is-destaque .linha__card { border-color: var(--v-amarelo); }
+  .linha__img { aspect-ratio: 16 / 7; background: var(--v-nuvem); overflow: hidden; }
+  .linha__img img { width: 100%; height: 100%; object-fit: cover; }
+  .linha__corpo { padding: 1.25rem 1.5rem; }
+  .linha__corpo h3 { font-family: var(--v-fonte-titulo); color: var(--v-azul-tinta); margin: 0 0 0.3rem; }
+  .linha__corpo p { color: var(--v-suave); margin: 0; }
+  .linha__link { font-family: var(--v-fonte-titulo); font-weight: 700; color: var(--v-azul); text-decoration: none; display: inline-block; margin-top: 0.6rem; }
+
+  @media (max-width: 560px) {
+    .linha::before { left: 7px; }
+    .linha__item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .linha__marca { text-align: left; padding-left: 1.5rem; }
+    .linha__marca::after { right: auto; left: 1px; }
+  }
+</style>

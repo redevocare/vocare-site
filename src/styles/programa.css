@@ -1,0 +1,217 @@
+/* =========================================================================
+   Ela Hoje, Eu Amanhã — tokens de marca
+   Ajuste tudo por aqui: as cores e fontes se propagam para o site inteiro.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Paleta da marca (retirada da apresentação) */
+  --roxo: #6a4fb6;
+  --roxo-escuro: #4a3690;
+  --roxo-tinta: #2a2050;
+  --pink: #e8397c;
+  --pink-escuro: #c2185f;
+  --coral: #f0522e;
+  --lavanda: #eceffb;
+  --lavanda-2: #e0e5f7;
+  --branco: #ffffff;
+  --cinza-texto: #514c66;
+
+  /* Papéis semânticos */
+  --bg: var(--lavanda);
+  --superficie: var(--branco);
+  --texto: var(--roxo-tinta);
+  --texto-suave: var(--cinza-texto);
+  --acento: var(--pink);
+  --acento-2: var(--roxo);
+
+  /* Tipografia */
+  --fonte-titulo: 'Fredoka', system-ui, sans-serif;
+  --fonte-corpo: 'Nunito Sans', system-ui, sans-serif;
+
+  /* Escala e ritmo */
+  --raio: 16px;
+  --raio-sm: 10px;
+  --largura-max: 1140px;
+  --gap: clamp(1rem, 3vw, 2rem);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  color: var(--texto);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.05;
+  margin: 0 0 0.4em;
+  font-weight: 600;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+
+p { margin: 0 0 1rem; }
+
+a { color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* Layout ----------------------------------------------------------------- */
+.container {
+  width: min(100% - 2.5rem, var(--largura-max));
+  margin-inline: auto;
+}
+
+.secao { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+
+.olho {
+  font-family: var(--fonte-corpo);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  color: var(--acento);
+  margin: 0 0 0.75rem;
+}
+
+/* Botões ----------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--roxo); outline-offset: 3px; }
+
+.btn--principal { background: var(--pink); color: #fff; }
+.btn--principal:hover { background: var(--pink-escuro); }
+
+.btn--secundario { background: transparent; color: var(--roxo); border-color: var(--roxo); }
+.btn--secundario:hover { background: var(--roxo); color: #fff; }
+
+.btn--claro { background: #fff; color: var(--roxo); }
+.btn--claro:hover { background: var(--lavanda); }
+
+/* Selo de status da edição ---------------------------------------------- */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.selo::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #7dffb0;
+}
+.selo--aberta::before { background: #7dffb0; }
+.selo--em_andamento::before { background: #ffd166; }
+.selo--concluida::before { background: #c9c4e0; }
+
+/* Cards ------------------------------------------------------------------ */
+.grade {
+  display: grid;
+  gap: var(--gap);
+}
+.grade--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grade--3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.card {
+  background: var(--superficie);
+  border-radius: var(--raio);
+  padding: 1.6rem;
+  height: 100%;
+}
+
+.numero {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1;
+  color: var(--acento);
+}
+.numero + span { display: block; margin-top: 0.35rem; color: var(--texto-suave); }
+
+/* Movimento e revelação ao rolar --------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Atraso escalonado quando vários itens revelam juntos */
+.reveal:nth-child(2) { transition-delay: 0.08s; }
+.reveal:nth-child(3) { transition-delay: 0.16s; }
+.reveal:nth-child(4) { transition-delay: 0.24s; }
+
+@keyframes flutua {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(0, -22px) scale(1.04); }
+}
+@keyframes surge-cima {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Formas orgânicas de fundo (as "bolhas" da marca) */
+.bolha {
+  position: absolute;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  filter: blur(2px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .bolha { animation: none !important; }
+}
+
+.acesso-rapido {
+  position: absolute;
+  left: -9999px;
+}
+.acesso-rapido:focus {
+  left: 1rem; top: 1rem;
+  position: fixed;
+  z-index: 100;
+  background: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio-sm);
+}

@@ -1,0 +1,13 @@
+# Dependências (a Vercel/instalação recria)
+node_modules/
+
+# Saída de build e cache do Astro
+dist/
+.astro/
+
+# Vercel
+.vercel/
+
+# Sistema
+.DS_Store
+Thumbs.db

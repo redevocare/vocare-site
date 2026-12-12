@@ -1,0 +1,23 @@
+---
+// Marca da Vocare (girassol estilizado). Troque pelo SVG oficial quando tiver.
+interface Props { size?: number; }
+const { size = 40 } = Astro.props;
+const cx = 50, cy = 50;
+const externas = Array.from({ length: 16 }, (_, i) => ({
+  a: i * 22.5,
+  fill: i % 2 === 0 ? '#57a35d' : '#e7db4c',
+}));
+const internas = Array.from({ length: 16 }, (_, i) => ({
+  a: i * 22.5 + 11.25,
+  fill: i % 2 === 0 ? '#e7db4c' : '#57a35d',
+}));
+---
+<svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Rede Vocare">
+  {externas.map((p) => (
+    <ellipse cx="50" cy="16" rx="4.6" ry="12" fill={p.fill} transform={`rotate(${p.a} ${cx} ${cy})`} />
+  ))}
+  {internas.map((p) => (
+    <ellipse cx="50" cy="30" rx="4" ry="9" fill={p.fill} transform={`rotate(${p.a} ${cx} ${cy})`} />
+  ))}
+  <circle cx="50" cy="50" r="13" fill="#2c4a9c" />
+</svg>

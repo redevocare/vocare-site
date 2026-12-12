@@ -1,0 +1,38 @@
+---
+import '@styles/vocare.css';
+import VocareHeader from '@components/VocareHeader.astro';
+import VocareFooter from '@components/VocareFooter.astro';
+
+interface Props {
+  titulo: string;
+  descricao?: string;
+}
+const {
+  titulo,
+  descricao = 'Rede Vocare — comunidade de lideranças públicas no Brasil.',
+} = Astro.props;
+const tituloCompleto = `${titulo} · Rede Vocare`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content="website" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/vocare/quadrado (1).png" type="image/svg+xml" />
+  </head>
+  <body class="v-body">
+    <a href="#conteudo" class="v-acesso">Pular para o conteúdo</a>
+    <VocareHeader />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <VocareFooter />
+  </body>
+</html>

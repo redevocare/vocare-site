@@ -1,0 +1,763 @@
+{
+  "membros": [
+    {
+      "id": "1-anibal-neto",
+      "nome": "Anibal Neto",
+      "edicao": "1ª edição · 2010"
+    },
+    {
+      "id": "1-bruno-henrique-cini",
+      "nome": "Bruno Henrique Cini",
+      "edicao": "1ª edição · 2010",
+      "area": "Direito e regulação",
+      "bio": "Advogado com especialização em Direito do Estado e Direito Administrativo pela UEL.",
+      "linkedin": "https://www.linkedin.com/in/bruno-henrique-cini-41555348/"
+    },
+    {
+      "id": "1-christine-park",
+      "nome": "Christine Park",
+      "edicao": "1ª edição · 2010"
+    },
+    {
+      "id": "1-eduardo-galeskas",
+      "nome": "Eduardo Galeskas",
+      "edicao": "1ª edição · 2010",
+      "setor": "Organismos internacionais",
+      "area": "Clima e sustentabilidade",
+      "bio": "Gerente ESG na Mitre Realty, com mais de nove anos na Deloitte. Especialista em sustentabilidade, mudanças climáticas, gestão de fornecedores e relatórios GRI/IIRC. Fluente em português, inglês e espanhol.",
+      "linkedin": "https://www.linkedin.com/in/eduardo-galeskas-66b89647/"
+    },
+    {
+      "id": "1-francisco-figueira",
+      "nome": "Francisco Figueira",
+      "edicao": "1ª edição · 2010",
+      "setor": "Academia",
+      "area": "Energia e infraestrutura",
+      "bio": "Advogado e professor de pós-graduação, doutorando pela FGV Direito SP. Experiência em escritórios de advocacia e em assessoria jurídica para empresas de energia renovável. Fluente em português, inglês, espanhol e francês.",
+      "linkedin": "https://www.linkedin.com/in/francisco-de-andrade-figueira-9831853a/"
+    },
+    {
+      "id": "1-guilherme-misale",
+      "nome": "Guilherme Misale",
+      "edicao": "1ª edição · 2010",
+      "setor": "Setor privado",
+      "area": "Direito e regulação",
+      "bio": "Sócio no escritório Caminati Bueno Advogados, especialista em direito concorrencial e antitruste, com experiência acadêmica e publicações na área. Conselheiro do IBRAC e cofundador de grupo de estudos jurídicos.",
+      "linkedin": "https://www.linkedin.com/in/guimissali/"
+    },
+    {
+      "id": "1-juliano-alves-lopes",
+      "nome": "Juliano Alves Lopes",
+      "edicao": "1ª edição · 2010",
+      "linkedin": "https://www.linkedin.com/in/juliano-alves-lopes-0a92a149/"
+    },
+    {
+      "id": "1-leandro-leal",
+      "nome": "Leandro Leal",
+      "edicao": "1ª edição · 2010"
+    },
+    {
+      "id": "1-sara-pires-rios",
+      "nome": "Sara Pires Rios",
+      "edicao": "1ª edição · 2010",
+      "setor": "Setor público",
+      "uf": "PB",
+      "bio": "Servidora pública federal (auditora-fiscal da Receita Federal) com atuação em restituição e sistemas previdenciários. Mãe da Lara de 1,5 ano e na espera de conhecer Pedro, que nascerá em agosto.",
+      "foto": "/fotosmembros/1_Sara.png"
+    },
+    {
+      "id": "1-thais-ferreira-de-souza",
+      "nome": "Thais Ferreira de Souza",
+      "edicao": "1ª edição · 2010"
+    },
+    {
+      "id": "2-ana-carina-rodrigues-de-oliveira",
+      "nome": "Ana Carina Rodrigues de Oliveira",
+      "edicao": "2ª edição · 2011",
+      "foto": "/fotosmembros/2_AnaC.png"
+    },
+    {
+      "id": "2-ana-ramos",
+      "nome": "Ana Ramos",
+      "edicao": "2ª edição · 2011",
+      "setor": "Setor privado",
+      "area": "Clima e sustentabilidade",
+      "bio": "Chief of Staff no Claure Group, em Nova York, com experiência anterior como consultora na McKinsey & Company e atuação em infraestrutura, energia e clima. Passou por investimentos no Patria Investments e no Morgan Stanley, além de projetos de PPPs e concessões na Prefeitura de São Paulo. É bolsista de programas de liderança e excelência acadêmica.",
+      "linkedin": "https://www.linkedin.com/in/sranaflavia/"
+    },
+    {
+      "id": "2-felipe-oria",
+      "nome": "Felipe Oria",
+      "edicao": "2ª edição · 2011",
+      "setor": "Setor privado",
+      "area": "Direito e regulação",
+      "bio": "Diretor de Políticas Públicas e Inovação no Instituto Mirã, especialista em regulação tecnológica e inovação. Passagens por Binance, Uber, governos e organismos internacionais. MPP por Harvard e doutorando na USP.",
+      "linkedin": "https://www.linkedin.com/in/felipeoria/"
+    },
+    {
+      "id": "2-guilherme-augusto-doin",
+      "nome": "Guilherme Augusto Doin",
+      "edicao": "2ª edição · 2011",
+      "setor": "Organismos internacionais",
+      "bio": "Senior Adviser no Comitê Internacional da Cruz Vermelha (ICRC) em Genebra, com experiência em coordenação de proteção e assessoria global. Atuação em contextos de crise como Síria e Iraque e passagem pela ONU. Fluente em português, espanhol e inglês.",
+      "linkedin": "https://www.linkedin.com/in/guilherme-doin-40271b41/"
+    },
+    {
+      "id": "2-igor-brandao-feitosa-de-carvalho",
+      "nome": "Igor Brandão Feitosa de Carvalho",
+      "edicao": "2ª edição · 2011"
+    },
+    {
+      "id": "2-joao-gabriel-costa-pinheiro",
+      "nome": "João Gabriel Costa Pinheiro",
+      "edicao": "2ª edição · 2011"
+    },
+    {
+      "id": "2-leonardo-goncalves-correia-lucciola",
+      "nome": "Leonardo Gonçalves Correia Lucciola",
+      "edicao": "2ª edição · 2011"
+    },
+    {
+      "id": "2-lorena-cristina-silva-ribeiro",
+      "nome": "Lorena Cristina Silva Ribeiro",
+      "edicao": "2ª edição · 2011"
+    },
+    {
+      "id": "2-luiza-lobato-andrade",
+      "nome": "Luiza Lobato Andrade",
+      "edicao": "2ª edição · 2011",
+      "setor": "Setor público",
+      "area": "Políticas públicas",
+      "bio": "É Analista Técnica de Políticas Sociais no Ministério do Desenvolvimento Social e Combate à Fome, onde atua desde 2014. Possui experiência em pesquisa e análise de políticas públicas, tendo trabalhado no IPEA e na Fundação João Pinheiro em temas como governança metropolitana e políticas urbanas. Já atuou em projetos de consultoria em TI, pesquisa de satisfação organizacional e inclusão social no Ministério Público de Minas Gerais. É fluente em inglês e português, com domínio profissional de espanhol.",
+      "linkedin": "https://www.linkedin.com/in/luiza-lobato-andrade-81306143/"
+    },
+    {
+      "id": "2-nicolle-aya-konai",
+      "nome": "Nicolle Aya Konai",
+      "edicao": "2ª edição · 2011",
+      "setor": "Organismos internacionais",
+      "area": "Clima e sustentabilidade",
+      "bio": "Gerente de Investimentos e Parcerias no C40 Cities, com mais de 10 anos de experiência em finanças, economia e sustentabilidade. Mestre em Finanças e Economia e em Administração Pública, com passagens pelo IFC e projetos de transporte sustentável na América Latina.",
+      "linkedin": "https://www.linkedin.com/in/nicollekonai/"
+    },
+    {
+      "id": "3-ellen-da-silva",
+      "nome": "Ellen da Silva",
+      "edicao": "3ª edição · 2012",
+      "setor": "Organismos internacionais",
+      "area": "Direitos humanos",
+      "bio": "Co-fundadora e diretora de treinamento na Mahin Consultoria Antirracista. Experiência em direitos humanos, educação e articulação política, com passagem pelo governo do Maranhão e prêmios da ONU.",
+      "linkedin": "https://www.linkedin.com/in/ellendasilva/"
+    },
+    {
+      "id": "3-gabriela-souza-antunes",
+      "nome": "Gabriela Souza Antunes",
+      "edicao": "3ª edição · 2012",
+      "setor": "Organismos internacionais",
+      "area": "Direitos humanos",
+      "bio": "Delegada do Comitê Internacional da Cruz Vermelha, com experiência em liderança de equipes em contextos humanitários na Colômbia e Venezuela. Atuou também na ONU como oficial de verificação. Fluente em português, inglês, espanhol e francês.",
+      "linkedin": "https://www.linkedin.com/in/gabriela-souza-antunes-677b5248/"
+    },
+    {
+      "id": "3-jaime-de-souza-coelho",
+      "nome": "Jaime de Souza Coelho",
+      "edicao": "3ª edição · 2012"
+    },
+    {
+      "id": "3-leandro-amaral-costa",
+      "nome": "Leandro Amaral Costa",
+      "edicao": "3ª edição · 2012"
+    },
+    {
+      "id": "3-luisa-de-lazzari-bicalho-peixoto-resende",
+      "nome": "Luísa De-Lazzari Bicalho Peixoto Resende",
+      "edicao": "3ª edição · 2012"
+    },
+    {
+      "id": "3-marcos-eduardo-maestri",
+      "nome": "Marcos Eduardo Maestri",
+      "edicao": "3ª edição · 2012",
+      "setor": "Setor público",
+      "area": "Educação",
+      "bio": "Coordenador de Políticas Educacionais no Instituto Península, com mais de 9 anos de experiência em educação e inovação governamental. Atuou na Macroplan e na Prefeitura de Blumenau, com foco em gestão pública e impacto social.",
+      "linkedin": "https://www.linkedin.com/in/marcosmaestri/"
+    },
+    {
+      "id": "3-martina-muller",
+      "nome": "Martina Müller",
+      "edicao": "3ª edição · 2012",
+      "setor": "Organismos internacionais",
+      "area": "Clima e sustentabilidade",
+      "bio": "Especialista internacional em clima e desenvolvimento sustentável, com experiência nas Nações Unidas e no setor público. Formada em Direito, atua em negociações intergovernamentais e cooperação internacional.",
+      "linkedin": "https://www.linkedin.com/in/martinamuller/"
+    },
+    {
+      "id": "3-michael-dantas",
+      "nome": "Michael Dantas",
+      "edicao": "3ª edição · 2012",
+      "setor": "Setor privado",
+      "area": "Energia e infraestrutura",
+      "bio": "Associate na McKinsey & Company, com experiência no Tony Blair Institute e no Ministério da Economia. MBA por Harvard, já liderou políticas para PMEs no Brasil e atuou em projetos de transição energética em Moçambique e energia solar em Ruanda. Bolsista da Fundación Botín.",
+      "linkedin": "https://www.linkedin.com/in/mwdantas/",
+      "foto": "/fotosmembros/3_Michael.png"
+    },
+    {
+      "id": "3-paula-mian",
+      "nome": "Paula Mian",
+      "edicao": "3ª edição · 2012",
+      "setor": "Organismos internacionais",
+      "bio": "Garden Specialist na SMART Family Literacy, com experiência prévia em análise e gestão de projetos em organizações como IMPAQ International, World Bank Group e Twaweza. Atuação internacional em desenvolvimento comunitário e segurança alimentar.",
+      "linkedin": "https://www.linkedin.com/in/paula-mian-45b28823/"
+    },
+    {
+      "id": "3-thais-moraes",
+      "nome": "Thais Moraes",
+      "edicao": "3ª edição · 2012"
+    },
+    {
+      "id": "4-allan-greicon-macedo-lima",
+      "nome": "Allan Greicon Macedo Lima",
+      "edicao": "4ª edição · 2013",
+      "setor": "Terceiro setor",
+      "area": "Educação",
+      "bio": "Mestre em Políticas Públicas pela Universidade de Oxford (Chevening Scholar) e especialista em educação e políticas públicas. Mais de 8 anos de experiência liderando projetos de desenvolvimento de habilidades, engajamento comunitário e governança na América Latina. Membro das redes latino-americanas de liderança da Fundación Botín e Fundação Carolina, com foco em transformação social pela educação.",
+      "linkedin": "https://www.linkedin.com/in/allangreicon/",
+      "foto": "/fotosmembros/4_Allan.png"
+    },
+    {
+      "id": "4-camila-bivar",
+      "nome": "Camila Bivar",
+      "edicao": "4ª edição · 2013",
+      "setor": "Setor privado",
+      "area": "Tecnologia e inovação",
+      "bio": "General Manager da Unico nos EUA, com experiência em parcerias estratégicas e expansão de mercados. Passagens por Ensemblex e Escale Digital, atuando em M&A e desenvolvimento de negócios.",
+      "linkedin": "https://www.linkedin.com/in/camilabivarhatkoff/"
+    },
+    {
+      "id": "4-izabella-medeiros-de-carvalho",
+      "nome": "Izabella Medeiros de Carvalho",
+      "edicao": "4ª edição · 2013",
+      "bio": "Especialista em Customer Success, com experiência internacional na gestão de relacionamento com clientes e coordenação de eventos. Atuou no Reino Unido e no Brasil em empresas como Mate Academy e General Assembly. Fluente em português, inglês, espanhol e francês.",
+      "linkedin": "https://www.linkedin.com/in/izabellacarvalho/"
+    },
+    {
+      "id": "4-joao-vitor-silva-fonseca",
+      "nome": "João Vitor Silva Fonseca",
+      "edicao": "4ª edição · 2013",
+      "foto": "/fotosmembros/4_João.png"
+    },
+    {
+      "id": "4-marco-andre-germano",
+      "nome": "Marco André Germanò",
+      "edicao": "4ª edição · 2013",
+      "setor": "Academia",
+      "area": "Relações internacionais",
+      "bio": "Pesquisador de doutorado (SJD) na University of Toronto e assistente de pesquisa na NYU. Experiência acadêmica e profissional internacional, com foco em direito, políticas públicas e cooperação internacional. Bolsista de programas como Yenching e Ling.",
+      "linkedin": "https://www.linkedin.com/in/marco-german%C3%B2-2b089a76/"
+    },
+    {
+      "id": "4-murillo-rodrigues-dos-santos",
+      "nome": "Murillo Rodrigues dos Santos",
+      "edicao": "4ª edição · 2013",
+      "setor": "Terceiro setor",
+      "area": "Saúde e bem-estar",
+      "bio": "Psicólogo, mestre e doutor em Psicologia, com experiência acadêmica e clínica. Diretor Executivo do Instituto Brasileiro de Psicologia, atua em gestão de cursos e projetos. Bolsista da Fundación Botín e pesquisador em processos sociais e filosofia da psicologia.",
+      "linkedin": "https://www.linkedin.com/in/murillopsi/"
+    },
+    {
+      "id": "4-polyana-monteiro-luttigards",
+      "nome": "Polyana Monteiro Luttigards",
+      "edicao": "4ª edição · 2013",
+      "area": "Saúde e bem-estar",
+      "bio": "Psicóloga clínica especializada em Psicoterapia Junguiana, com mestrado em Psicologia Social e do Trabalho (UFBA). Atua em consultório particular e supervisão clínica, com experiência no atendimento de adolescentes, adultos e idosos em diversas questões emocionais e psicológicas. Bolsista da Fundación Botín.",
+      "linkedin": "https://www.linkedin.com/in/polyanaluttigards/"
+    },
+    {
+      "id": "4-rafaela-da-rocha-costa",
+      "nome": "Rafaela da Rocha Costa",
+      "edicao": "4ª edição · 2013",
+      "area": "Tecnologia e inovação",
+      "bio": "Profissional de comunicação e marketing digital, com 13 anos de experiência em multinacionais e agências. Especialista em branding, métricas e gestão de crise, com MBA em Marketing e Inteligência de Negócios Digitais pela FGV-RJ. Representou o Brasil em programas de liderança e storytelling no exterior.",
+      "linkedin": "https://www.linkedin.com/in/rafaela-da-rocha-costa-8703803b/"
+    },
+    {
+      "id": "4-walter-britto-gaspar",
+      "nome": "Walter Britto Gaspar",
+      "edicao": "4ª edição · 2013",
+      "setor": "Terceiro setor",
+      "area": "Saúde e bem-estar",
+      "bio": "Pesquisador na Fundação Getulio Vargas, formado em Direito pela FGV e mestre em Saúde Coletiva pela UERJ. Atua na interseção entre Direito, Economia e Inovação, com experiência em pesquisa acadêmica e institucional. É também webdesigner, fotógrafo e designer gráfico, autor de livros e artigos, e participou de projetos relacionados a propriedade intelectual e mercado de games no Brasil.",
+      "linkedin": "https://www.linkedin.com/in/walterbritto/"
+    },
+    {
+      "id": "5-aline-oliveira-barbosa",
+      "nome": "Aline Oliveira Barbosa",
+      "edicao": "5ª edição · 2014",
+      "setor": "Setor público",
+      "area": "Educação",
+      "uf": "UK",
+      "bio": "Mestre em Educação, Política e Liderança pela Universidade de Bristol. Advogada graduada pela Universidade Federal de Viçosa. Integra a rede Alumni Chevening, a Red Iberoamericana de Jóvenes Líderes, a Red Botín de Servidores Públicos e a rede Motriz. Possui formação acadêmica complementar em Harvard University, entre outras instituições. Atua com parcerias internacionais e no fortalecimento de políticas públicas educacionais. É apaixonada pelo tema e acredita no poder transformador da Educação!",
+      "linkedin": "https://www.linkedin.com/in/aline-oliveira-barbosa-1076749b/",
+      "foto": "/fotosmembros/5_Aline.png"
+    },
+    {
+      "id": "5-andre-assumpcao-e-lima",
+      "nome": "André Assumpção e Lima",
+      "edicao": "5ª edição · 2014",
+      "setor": "Setor público",
+      "area": "Políticas públicas",
+      "bio": "Especialista em Políticas Públicas e Gestão Governamental em Minas Gerais, com mais de 8 anos de experiência no serviço público. Atua como Assessor de Planejamento na Secretaria de Administração Prisional do Estado, com passagens pelo Banco de Desenvolvimento de Minas Gerais e DER-MG. Formado pela Fundação João Pinheiro, com curso na Brown University sobre fortalecimento do serviço público na América Latina.",
+      "linkedin": "https://www.linkedin.com/in/andr%C3%A9-lima-7a95489b/"
+    },
+    {
+      "id": "5-camila-castro-de-alencar",
+      "nome": "Camila Castro de Alencar",
+      "edicao": "5ª edição · 2014"
+    },
+    {
+      "id": "5-ciro-moraes",
+      "nome": "Ciro Moraes",
+      "edicao": "5ª edição · 2014",
+      "setor": "Setor privado",
+      "area": "Tecnologia e inovação",
+      "uf": "SP",
+      "bio": "Ciro Moraes é gestor de políticas de Segurança Digital e Transparência. Atuou no TikTok, onde liderou o Conselho Consultivo de Segurança, e na Transparency International, coordenando a RedeGOV contra corrupção. Mestre pela LSE como bolsista Chevening, pesquisa IA responsável e governança de dados. Nas horas vagas, voluntaria em iniciativas de inclusão digital e se aventura no teatro.",
+      "linkedin": "https://www.linkedin.com/in/ciromreis/",
+      "foto": "/fotosmembros/5_Ciro.png"
+    },
+    {
+      "id": "5-clarissa-lima",
+      "nome": "Clarissa Lima",
+      "edicao": "5ª edição · 2014",
+      "setor": "Academia",
+      "area": "Energia e infraestrutura",
+      "uf": "RJ",
+      "bio": "Clarissa é formada em direito pela FGV, especialista em energia e negócios do setor elétrico pelo CEDIN e mestre em Energia pelo IEE da USP. Atualmente trabalha como advogada na área de energia e infraestrutura e professora de cursos de pós graduação na área de energia e regulação.",
+      "linkedin": "https://www.linkedin.com/in/clarissaleaolima/"
+    },
+    {
+      "id": "5-fernanda-almeida-fernandes-de-oliveira",
+      "nome": "Fernanda Almeida Fernandes de Oliveira",
+      "edicao": "5ª edição · 2014"
+    },
+    {
+      "id": "5-giulia-manccini-pinheiro",
+      "nome": "Giulia Manccini Pinheiro",
+      "edicao": "5ª edição · 2014",
+      "foto": "/fotosmembros/5_Giulia.png"
+    },
+    {
+      "id": "5-yuri-tomezak",
+      "nome": "Yuri Tomezak",
+      "edicao": "5ª edição · 2014",
+      "setor": "Setor público",
+      "area": "Finanças e economia",
+      "bio": "Gerente de Investimentos na InvestSP, com experiência no Governo do Estado de São Paulo em áreas de ações governamentais, gestão patrimonial e competitividade. Atuou na articulação com secretarias e Assembleia Legislativa, elaboração de legislação e redesenho de processos de gestão de imóveis públicos. Experiência em atração de investimentos e desenvolvimento econômico.",
+      "linkedin": "https://www.linkedin.com/in/yuri-tomezak-057211168/"
+    },
+    {
+      "id": "6-arthur-silva-cheib",
+      "nome": "Arthur Silva Cheib",
+      "edicao": "6ª edição · 2015",
+      "setor": "Academia",
+      "area": "Tecnologia e inovação",
+      "bio": "Especialista em políticas públicas e análise de dados, Head of Admissions na Faculdade Belavista. Atuou como professor e designer instrucional na Universidade de Chicago, criando cursos e materiais sobre estatística aplicada a políticas públicas. Premiado em competições de debate, análise de dados e gestão de projetos, é comprometido com o uso de ideias baseadas em evidências para melhorar a vida das pessoas na América Latina.",
+      "linkedin": "https://www.linkedin.com/in/arthurcheib/"
+    },
+    {
+      "id": "6-beatriz-azevedo-de-araujo",
+      "nome": "Beatriz Azevedo de Araujo",
+      "edicao": "6ª edição · 2015",
+      "setor": "Organismos internacionais",
+      "area": "Clima e sustentabilidade",
+      "bio": "Advogada e especialista em mudanças climáticas, com mestrado em Políticas Públicas pela Universidade de Oxford (bolsista Chevening-Lemann). Possui mais de 10 anos de experiência liderando projetos de impacto e articulando com diversos stakeholders, incluindo participação nas COPs da UNFCCC. Atua como consultora independente e preside a Comissão de Direito Ambiental da OAB Ceará, com foco em financiamento climático, ESG e políticas públicas ambientais.",
+      "linkedin": "https://www.linkedin.com/in/beatriz-azevedo/"
+    },
+    {
+      "id": "6-carolina-reis",
+      "nome": "Carolina Reis",
+      "edicao": "6ª edição · 2015",
+      "setor": "Setor público",
+      "area": "Direito e regulação",
+      "uf": "BA",
+      "bio": "Carolina Reis é advogada, mestra em políticas públicas e atualmente servidora efetiva da Prefeitura Municipal de Salvador no cargo de especialista em políticas públicas.",
+      "linkedin": "https://www.linkedin.com/in/carolina1reis/"
+    },
+    {
+      "id": "6-gabriel-julio-alves-carvalho",
+      "nome": "Gabriel Julio Alves Carvalho",
+      "edicao": "6ª edição · 2015",
+      "setor": "Setor público",
+      "uf": "PR",
+      "bio": "Técnico judiciário no Tribunal de Justiça do Paraná, lotado em Marechal Cândido Rondon/PR. Professor de direito na Universidade Estadual do Oeste do Paraná. Mediador de conflitos.",
+      "linkedin": "https://www.linkedin.com/in/gabriel-julio-alves-carvalho-302102111/",
+      "foto": "/fotosmembros/6_Gabriel.png"
+    },
+    {
+      "id": "6-leonardo-dantas-covello-rossi",
+      "nome": "Leonardo Dantas Covello Rossi",
+      "edicao": "6ª edição · 2015",
+      "linkedin": "https://www.linkedin.com/in/leonardodantascovellorossi/"
+    },
+    {
+      "id": "6-rhayssa-cristina-avila-e-couto",
+      "nome": "Rhayssa Cristina Ávila e Couto",
+      "edicao": "6ª edição · 2015",
+      "setor": "Setor público",
+      "area": "Energia e infraestrutura",
+      "uf": "MG",
+      "bio": "Rhayssa Ávila é Especialista em Políticas Públicas e Gestão Governamental em Minas Gerais, desde 2016. Atua na gestão e no planejamento estratégico de políticas públicas, com foco nos sistemas prisional, socioeducativo e em parcerias público-privadas. Atuou no Laboratório de Inovação do Governo de Minas, onde contribuiu para o redesenho de processos e desenvolvimento de soluções criativas para desafios da gestão pública. Estuda a Doutrina Espírita e faz voluntariado nas horas livres.",
+      "linkedin": "https://www.linkedin.com/in/rhayssa-avila",
+      "foto": "/fotosmembros/6_Rhayssa.png"
+    },
+    {
+      "id": "7-ana-beatriz-arantes-araujo",
+      "nome": "Ana Beatriz Arantes Araújo",
+      "edicao": "7ª edição · 2016",
+      "setor": "Setor privado",
+      "uf": "SP",
+      "bio": "Atuo como Head de Relações Institucionais no Instituto Semeia, onde conecto pessoas, empresas e organizações em prol dos Parques do Brasil e do desenvolvimento sustentável. Acredito na força da colaboração para construir presentes e futuros mais justos e inclusivos, com respeito à natureza. Mineira de Uberlândia, morando em São Paulo, tenho a dança de salão como paixão antiga e divido o tempo livre entre livros, filmes, pincéis de aquarela e vasos de plantas.",
+      "linkedin": "https://www.linkedin.com/in/anabearaujo/",
+      "foto": "/fotosmembros/7_Ana.png"
+    },
+    {
+      "id": "7-bruno-de-castro-rozenberg",
+      "nome": "Bruno de Castro Rozenberg",
+      "edicao": "7ª edição · 2016",
+      "setor": "Organismos internacionais",
+      "area": "Clima e sustentabilidade",
+      "bio": "Consultor da UNESCO, com foco em educação ambiental, diversidade e direitos humanos. Experiência em coordenação educacional na Secretaria de Estado de Educação de MG.",
+      "linkedin": "https://www.linkedin.com/in/bruno-de-castro-rozenberg-512176138/",
+      "foto": "/fotosmembros/7_Bruno.png"
+    },
+    {
+      "id": "7-juliana-brito-santana-leal",
+      "nome": "Juliana Brito Santana Leal",
+      "edicao": "7ª edição · 2016",
+      "setor": "Setor privado",
+      "area": "Direitos humanos",
+      "bio": "Líder da equipe de Direitos Humanos e Cadeia de Suprimentos na Equinor, com mestrado em Relações Internacionais e Direitos Humanos. Experiência internacional em cooperação e consultoria de direitos humanos no setor público, privado e acadêmico, com atuação no Brasil, Reino Unido, Canadá e América Latina. Fluente em português, inglês, francês e espanhol.",
+      "linkedin": "https://www.linkedin.com/in/julianabsleal/",
+      "foto": "public/fotosmembros/7_Juliana.png"
+    },
+    {
+      "id": "7-matheus-pereira-rocha",
+      "nome": "Matheus Pereira Rocha",
+      "edicao": "7ª edição · 2016",
+      "setor": "Setor público",
+      "area": "Políticas públicas",
+      "bio": "Coordenador da Secretaria do Tribunal Pleno no Tribunal de Justiça do RS. Bacharel em Direito pela UFRGS, com mais de 10 anos de experiência no setor público. Pesquisador em direito civil, responsabilidade civil e direito administrativo, com bolsas de estudo na Espanha e em Portugal. Interessa-se por Estado de Direito, combate à corrupção e gestão pública.",
+      "linkedin": "https://www.linkedin.com/in/rochamatheuspereira/"
+    },
+    {
+      "id": "7-ricardo-carrion",
+      "nome": "Ricardo Carrion",
+      "edicao": "7ª edição · 2016",
+      "setor": "Setor privado",
+      "area": "Energia e infraestrutura",
+      "bio": "Advogado na Demarest Advogados, especialista em infraestrutura e direito público, com experiência prévia no Governo do Estado de São Paulo. LL.M em International Legal Studies pela NYU e mestre em Direito e Desenvolvimento pela FGV-SP. Trabalhou em projetos de concessões e parcerias público-privadas em diversos setores.",
+      "linkedin": "https://www.linkedin.com/in/ricardocarrionalves/"
+    },
+    {
+      "id": "8-fernando-jorge-saraiva-ferreira-junior",
+      "nome": "Fernando Jorge Saraiva Ferreira Júnior",
+      "edicao": "8ª edição · 2017",
+      "area": "Educação",
+      "bio": "Líder de Projetos na Macroplan, com foco em planejamento estratégico e políticas públicas. Mestre em Administração e Políticas Públicas pela University of York e experiência como consultor internacional em educação e trainee de gestão pública.",
+      "linkedin": "https://www.linkedin.com/in/fernando-jorge-saraiva/"
+    },
+    {
+      "id": "8-jessica-maria-bertoldi-vandal",
+      "nome": "Jéssica Maria Bertoldi Vandal",
+      "edicao": "8ª edição · 2017"
+    },
+    {
+      "id": "8-marina-ocacina-da-mata-sacramento",
+      "nome": "Marina Ocacina da Mata Sacramento",
+      "edicao": "8ª edição · 2017",
+      "setor": "Setor público",
+      "area": "Clima e sustentabilidade",
+      "bio": "Mestre em Desenvolvimento e Meio Ambiente pela Universidade de Oslo, com 10 anos de experiência em políticas públicas e projetos socioambientais. Atuou no Governo de Minas Gerais e no Instituto Unibanco, além de voluntariado na América do Sul.",
+      "linkedin": "https://www.linkedin.com/in/marinasacramento/"
+    },
+    {
+      "id": "8-pedro-henrique-lourenco-da-costa",
+      "nome": "Pedro Henrique Lourenço da Costa",
+      "edicao": "8ª edição · 2017",
+      "setor": "Setor privado",
+      "area": "Direito e regulação",
+      "bio": "General Counsel e Head of Public Policy na Gabriel Tecnologia, responsável por estratégias jurídicas, regulatórias e de políticas públicas. LL.M em Direito Público pela UERJ, formado em Direito pela FGV com formações complementares no Brasil, China, Espanha e EUA.",
+      "linkedin": "https://www.linkedin.com/in/phl-costa/"
+    },
+    {
+      "id": "8-waleska-nayara-silva-ribeiro",
+      "nome": "Waleska Nayara Silva Ribeiro",
+      "edicao": "8ª edição · 2017",
+      "setor": "Setor público",
+      "area": "Direito e regulação",
+      "uf": "MG",
+      "bio": "Waleska é arquiteta e urbanista, especialista em Planejamento Urbano Sustentável, mestranda em Geografia na linha de pesquisa da Produção do Espaço Urbano. Atua há mais de 4 anos no setor público como Diretora do Departamento de Regulação Urbana na Secretaria Municipal de Planejamento de Ituiutaba, MG. Tem experiência como assessora técnica na elaboração de legislações urbanísticas, experiências acadêmicas, internacionais e voluntárias sobre liderança, comunicação e desenvolvimento sustentável.",
+      "linkedin": "https://www.linkedin.com/in/waleskaribeiro/",
+      "foto": "/fotosmembros/8_Waleska.png"
+    },
+    {
+      "id": "9-giovanni-iuliano-meira",
+      "nome": "Giovanni Iuliano Meira",
+      "edicao": "9ª edição · 2018",
+      "linkedin": "https://www.linkedin.com/in/gioiuliano/",
+      "foto": "/fotosmembros/9_Giovanni.png"
+    },
+    {
+      "id": "9-maria-paula-miranda-reis",
+      "nome": "Maria Paula Miranda Reis",
+      "edicao": "9ª edição · 2018",
+      "setor": "Setor público",
+      "area": "Políticas públicas",
+      "bio": "Especialista em Políticas Públicas e Gestão Governamental no Governo de Minas Gerais, formada em Administração Pública e Direito. Experiência em planejamento, orçamento e logística no setor público, além de atuação voluntária na Rede Vocare.",
+      "linkedin": "https://www.linkedin.com/in/maria-paula-reis-a019b196/"
+    },
+    {
+      "id": "9-mateus-catunda-marques",
+      "nome": "Mateus Catunda Marques",
+      "edicao": "9ª edição · 2018",
+      "setor": "Organismos internacionais",
+      "area": "Direitos humanos",
+      "bio": "Oficial Associado de Registro no ACNUR, com graduação em Relações Internacionais pela UNESP. Experiência no setor público e no terceiro setor, incluindo políticas públicas e atendimento a refugiados no Brasil e no exterior.",
+      "linkedin": "https://www.linkedin.com/in/mateuscatunda/",
+      "foto": "/fotosmembros/9_Mateus.png"
+    },
+    {
+      "id": "9-rayane-oliveira-da-silveira-barros",
+      "nome": "Rayane Oliveira da Silveira Barros",
+      "edicao": "9ª edição · 2018",
+      "setor": "Organismos internacionais",
+      "area": "Direitos humanos",
+      "bio": "Mestranda na FLACSO, graduada em Direito (UNICAP) e Ciências Econômicas (UFPE). Atuação voltada para o interesse público, com experiências na Defensoria Pública, Ministério Público Federal e políticas públicas em segurança e direitos humanos. Bolsista da Fundación Botín, com experiência acadêmica e prática em múltiplas instituições.",
+      "linkedin": "https://www.linkedin.com/in/rayane-oliveira-da-silveira-barros-9b6485127/"
+    },
+    {
+      "id": "10-cibele-patricia",
+      "nome": "Cibele Patrícia",
+      "edicao": "10ª edição · 2019",
+      "linkedin": "https://www.linkedin.com/in/cibelepdoliveira/"
+    },
+    {
+      "id": "10-gabriela-ferreira",
+      "nome": "Gabriela Ferreira",
+      "edicao": "10ª edição · 2019",
+      "setor": "Organismos internacionais",
+      "area": "Relações internacionais",
+      "bio": "Consultora em proteção social na OIT e IILA, com foco em respostas a desastres e políticas de inclusão produtiva. Experiência em pesquisa e cooperação internacional, com fluência em português, inglês, espanhol, francês e alemão.",
+      "linkedin": "https://www.linkedin.com/in/gabriela-ferreira-silva/"
+    },
+    {
+      "id": "10-marcos-vinicius-fidelis-bezerra",
+      "nome": "Marcos Vinícius Fidelis Bezerra",
+      "edicao": "10ª edição · 2019"
+    },
+    {
+      "id": "10-wembley-castro",
+      "nome": "Wembley Castro",
+      "edicao": "10ª edição · 2019",
+      "setor": "Setor privado",
+      "area": "Relações internacionais",
+      "bio": "Consultor na McKinsey & Company, com formação em Relações Internacionais e experiência internacional na Lituânia, EUA, Espanha, Colômbia e Argentina. Atua há mais de 2 anos em consultoria estratégica para grandes empresas no Brasil e América Latina, envolvendo implementação, expansão internacional, elaboração de planos de negócios e desenvolvimento de assets digitais. Tem passagem pelo Ministério das Relações Exteriores e é motivado por conexões humanas e impacto positivo.",
+      "linkedin": "https://www.linkedin.com/in/wembley-castro/",
+      "foto": "/fotosmembros/10_Wembley.png"
+    },
+    {
+      "id": "11-hortensia-moraes-dos-reis",
+      "nome": "Hortensia Moraes dos Reis",
+      "edicao": "11ª edição · 2020"
+    },
+    {
+      "id": "11-jineth-paola-serna-vargas-colombia",
+      "nome": "Jineth Paola Serna Vargas (Colombia)",
+      "edicao": "11ª edição · 2020",
+      "setor": "Setor público",
+      "area": "Educação",
+      "uf": "DF",
+      "bio": "Jineth é  colombiana, residente no Brasil desde 2020. É  economista e atualmente é planejadora financeira comportamental (setor privado) e subcoordenadora em projeto de educação financiera para população vulnerável, em parceria com instituições do setor público e terceiro setor.   \nUsa a economia comportamental como ferramenta para construir bem estar e saúde financiera, conseguindo mobilizar pessoas para conquistar seus objetivos e desenvolver soft skills através da gestão de recursos",
+      "linkedin": "https://www.linkedin.com/in/jineth-serna/"
+    },
+    {
+      "id": "11-lara-kunzi",
+      "nome": "Lara Kunzi",
+      "edicao": "11ª edição · 2020",
+      "setor": "Setor público",
+      "area": "Saúde e bem-estar",
+      "bio": "Especialista em Políticas Públicas e Gestão Governamental na Secretaria de Estado de Saúde de MG, atuando na promoção da saúde de populações indígenas e na regulação do sistema de saúde. Experiência em comunicação institucional e comércio exterior. Fluente em português, inglês e espanhol.",
+      "linkedin": "https://www.linkedin.com/in/lara-k%C3%BCnzi-pedrosa-531140182/"
+    },
+    {
+      "id": "12-alessandro-paulino-pereira",
+      "nome": "Alessandro Paulino Pereira",
+      "edicao": "12ª edição · 2021",
+      "setor": "Academia",
+      "area": "Educação",
+      "bio": "Bacharel em Relações Internacionais e Ciências e Humanidades (UFABC). Atua na gestão internacional de projetos na Korn Ferry e como professor voluntário de espanhol na Rede Emancipa. Participou de programas internacionais de fortalecimento da função pública e intercâmbio acadêmico. Integrante do Observatório de Políticas Educacionais do Grande ABC e defensor da educação pública como ferramenta de transformação social.",
+      "linkedin": "https://www.linkedin.com/in/alessandro-paulino-a77710146/",
+      "foto": "/fotosmembros/12_ALESSANDRO.png"
+    },
+    {
+      "id": "12-barbara-battistotti-vieira",
+      "nome": "Bárbara Battistotti Vieira",
+      "edicao": "12ª edição · 2021",
+      "area": "Gênero",
+      "bio": "Psicóloga (CRP-01/27215) com foco em saúde mental global, gênero e interculturalidade. Mestranda em Global Health pela Universidade de Genebra e integrante da Global Mental Health Action Network. Atua como Project & Research Manager na Data-Pop Alliance, liderando pesquisas sobre questões de gênero, violência e práticas nocivas, unindo métodos qualitativos e quantitativos para subsidiar políticas e ações sociais.",
+      "linkedin": "https://www.linkedin.com/in/b%C3%A1rbara-battistotti/"
+    },
+    {
+      "id": "12-isa-mota-rangel",
+      "nome": "Isa Mota Rangel",
+      "edicao": "12ª edição · 2021"
+    },
+    {
+      "id": "12-raian-mateus-castelo-branco-costa",
+      "nome": "Raian Mateus Castelo Branco Costa",
+      "edicao": "12ª edição · 2021",
+      "foto": "/fotosmembros/12_Raian.png"
+    },
+    {
+      "id": "13-adailson-pinho-de-araujo",
+      "nome": "Adailson Pinho de Araújo",
+      "edicao": "13ª edição · 2022",
+      "foto": "/fotosmembros/13_Adailson.png"
+    },
+    {
+      "id": "13-ana-beatriz-de-souza-bittencourt",
+      "nome": "Ana Beatriz de Souza Bittencourt",
+      "edicao": "13ª edição · 2022",
+      "area": "Educação",
+      "uf": "MG",
+      "bio": "Sou Internacionalista e graduanda em Gestão Pública pela UFMG. Dedico-me há cinco anos à pesquisa e análise de dados, com foco na aplicação de surveys em ciência política, experiência que já abrange três ciclos eleitorais. Integro o Lab. de Monitoramento e Avaliação de Políticas e Eleições do IESP-UERJ e nutro grande paixão pelo movimento de educação popular, tendo atuado na Coordenação geral do Cursinho Popular Guimarães Rosa em Belo Horizonte.",
+      "linkedin": "https://www.linkedin.com/in/ana-beatriz-bittencourt/",
+      "foto": "/fotosmembros/13_Ana.png"
+    },
+    {
+      "id": "13-maria-gabriella-rodrigues-de-souza",
+      "nome": "Maria Gabriella Rodrigues de Souza",
+      "edicao": "13ª edição · 2022",
+      "setor": "Academia",
+      "area": "Clima e sustentabilidade",
+      "bio": "Analista de política climática na LACLIMA e pesquisadora em Direito Internacional. Graduada pela UFT, com experiências em pesquisa no Canadá e participação no Programa Fundación Botín. Interesse em mudanças climáticas e direitos humanos.",
+      "linkedin": "https://www.linkedin.com/in/maria-gabriella-rodrigues-de-souza-/",
+      "foto": "/fotosmembros/13_Maria.png"
+    },
+    {
+      "id": "13-renata-gabriele-ferraz-bueno",
+      "nome": "Renata Gabriele Ferraz Bueno",
+      "edicao": "13ª edição · 2022",
+      "area": "Clima e sustentabilidade",
+      "uf": "SP",
+      "bio": "Renata Ferraz Bueno é formada em Relações Internacionais pela Universidade Estadual Paulista - UNESP. Atualmente trabalha como Engagement Officer no CDP América Latina, atuando com o engajamento de governos subnacionais latino americanos para que estes se comprometam com o planejamento climático e ambiental de suas gestões. Além do setor climático em organizações globais, Renata também possui experiências profissionais em Missões Diplomáticas Estrangeiras e voluntariados na área da Educação.",
+      "linkedin": "https://www.linkedin.com/in/renata-ferraz-bueno/",
+      "foto": "/fotosmembros/13_Renata.png"
+    },
+    {
+      "id": "14-flavio-henrique-silva-maria",
+      "nome": "Flávio Henrique Silva Maria",
+      "edicao": "14ª edição · 2023",
+      "setor": "Setor público",
+      "area": "Tecnologia e inovação",
+      "bio": "Analista de Negócios e Projetos na CAUSE Brasil, com experiência em planejamento e inovação no setor público municipal. Formação em Gestão de Políticas Públicas pela USP e bolsista do Programa para o Fortalecimento da Função Pública na América Latina.",
+      "linkedin": "https://www.linkedin.com/in/flaviohsmaria/",
+      "foto": "/fotosmembros/14_Flávio.png"
+    },
+    {
+      "id": "14-jackson-jose-neco-leite",
+      "nome": "Jackson José Neco Leite",
+      "edicao": "14ª edição · 2023",
+      "foto": "/fotosmembros/14_Jackson.png"
+    },
+    {
+      "id": "14-juliana-teixeira-bortot",
+      "nome": "Juliana Teixeira Bortot",
+      "edicao": "14ª edição · 2023",
+      "setor": "Setor público",
+      "area": "Saúde e bem-estar",
+      "uf": "MG",
+      "bio": "Sou Juliana Bortot, formada em Administração Pública pela Fundação João Pinheiro. Fui nomeada agora em 2025 como Especialista em Políticas Publicas e Gestão Governamental (EPPGG) na Secretaria de Saúde do Estado de Minas Gerais. Irei trabalhar em uma subcretaria responsável pelas políticas públicas que é minha área de maior paixão. Ainda estou em início da minha trajetória tendo tido experiência como estagiária na mesma secretaria com políticas de equidade na Atenção Primária e outros projetos.",
+      "linkedin": "https://www.linkedin.com/in/juliana-teixeira-bortot-ab36861b1/",
+      "foto": "/fotosmembros/14_Juliana.png"
+    },
+    {
+      "id": "14-pedro-burlini-de-oliveira",
+      "nome": "Pedro Burlini de Oliveira",
+      "edicao": "14ª edição · 2023",
+      "area": "Direitos humanos",
+      "uf": "RJ",
+      "bio": "Pedro Burlini é estudante de Direito no último ano da graduação (assim espera!). Tem grandade interesse em atuar na área de Direito Internacional dos Direitos Humanos, tendo concluído recentemente um estágio de inverno/primavera na Relatoria para a Liberdade de Expressão da Comissão Interamericana de Direitos Humanos. Inclusive, está procurando emprego na área rsrs.",
+      "linkedin": "https://www.linkedin.com/in/pedro-burlini/",
+      "foto": "/fotosmembros/14_Pedro.png"
+    },
+    {
+      "id": "15-andressa-reis",
+      "nome": "Andressa Reis",
+      "edicao": "15ª edição · 2024",
+      "setor": "Academia",
+      "area": "Clima e sustentabilidade",
+      "bio": "Designer e estudante de urbanismo e planejamento na UFSM, com atuação em tecnologia, educação e clima. Conselheira na Belcoda Foundation, onde contribui para o desenvolvimento de plataforma de organização comunitária global. Trabalha como Social e Brand Designer na Teachy, apoiando professores no uso ético de IA. Experiência em projetos urbanos e ambientais com foco em sustentabilidade e engajamento social.",
+      "linkedin": "https://www.linkedin.com/in/andrsreis/",
+      "foto": "/fotosmembros/15_Andressa.png"
+    },
+    {
+      "id": "15-luara-de-marco-balista",
+      "nome": "Luara de Marco Balista",
+      "edicao": "15ª edição · 2024",
+      "setor": "Terceiro setor",
+      "area": "Clima e sustentabilidade",
+      "uf": "MG",
+      "bio": "Sou formada em Relações Internacionais e tenho experiência em projetos socioambientais, com foco em justiça social e climática. Já atuei na ONG Prout Global, contribuindo com iniciativas socioambientais de impacto local e global, e atualmente faço parte da equipe da Catalyst Now, no chapter da América Latina.",
+      "linkedin": "https://www.linkedin.com/in/luara-balista/",
+      "foto": "/fotosmembros/15_Luara.png"
+    },
+    {
+      "id": "15-pedro-cachina-de-madeiros",
+      "nome": "Pedro Cachina de Madeiros",
+      "edicao": "15ª edição · 2024",
+      "area": "Educação",
+      "bio": "Estudante de Psicologia com foco em políticas públicas e saúde mental, especialmente voltadas a pessoas neurodivergentes. Diretor de Projetos da Rede Vocare, com experiência em comunicação e implementação de projetos sociais e educacionais. Bolsista da Fundación Botín em 2024.",
+      "linkedin": "https://www.linkedin.com/in/pedro-cachina-331391303/",
+      "foto": "/fotosmembros/15_Pedro.png",
+      "diretoria": true
+    },
+    {
+      "id": "15-tainata-modesti",
+      "nome": "Tainata Modesti",
+      "edicao": "15ª edição · 2024",
+      "setor": "Setor público",
+      "area": "Clima e sustentabilidade",
+      "bio": "Graduada em Relações Internacionais pela USP, com foco em políticas públicas, direitos humanos e meio ambiente. Possui três anos de atuação na Prefeitura de São Paulo, especialmente na Secretaria Municipal de Direitos Humanos e Cidadania, coordenando projetos, formações e gestão de emendas parlamentares. Experiência em pesquisa acadêmica sobre questões ambientais globais.",
+      "linkedin": "https://www.linkedin.com/in/tainatamodesti/",
+      "foto": "/fotosmembros/15_Tainata.png"
+    },
+    {
+      "id": "16-emanuel",
+      "nome": "Emanuel",
+      "edicao": "16ª edição · 2025",
+      "foto": "/fotosmembros/16_Emanuel.png"
+    },
+    {
+      "id": "16-isabella-tardelli-maio",
+      "nome": "Isabella Tardelli Maio",
+      "edicao": "16ª edição · 2025",
+      "linkedin": "https://www.linkedin.com/in/isabella-tardelli-maio-83a727210/",
+      "foto": "/fotosmembros/16_Isabella.png"
+    },
+    {
+      "id": "16-junia-foletto-pivetta",
+      "nome": "Júnia Foletto Pivetta",
+      "edicao": "16ª edição · 2025",
+      "linkedin": "https://www.linkedin.com/in/j%C3%BAnia-foletto-pivetta/",
+      "foto": "/fotosmembros/16_Júnia.png"
+    },
+    {
+      "id": "16-maria-antonia-de-medeiros",
+      "nome": "Maria Antônia de Medeiros",
+      "edicao": "16ª edição · 2025",
+      "linkedin": "https://www.linkedin.com/in/mariaant%C3%B4niademedeiroscosta/",
+      "foto": "/fotosmembros/16_Maria.png"
+    }
+  ]
+}

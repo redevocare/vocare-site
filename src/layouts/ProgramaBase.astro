@@ -1,0 +1,43 @@
+---
+import '@styles/programa.css';
+import Header from '@components/ProgramaHeader.astro';
+import Footer from '@components/ProgramaFooter.astro';
+
+interface Props {
+  titulo: string;
+  descricao?: string;
+}
+const {
+  titulo,
+  descricao = 'Programa que conecta jovens mulheres a servidoras públicas para abrir caminhos no setor público.',
+} = Astro.props;
+const tituloCompleto = `${titulo} · Ela Hoje, Eu Amanhã`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content="website" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/faviconehea.png" type="image/svg+xml" />
+  </head>
+  <body>
+    <a href="#conteudo" class="acesso-rapido">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  main { flex: 1; }
+</style>

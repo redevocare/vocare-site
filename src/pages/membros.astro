@@ -1,0 +1,495 @@
+---
+import VocareBase from '@layouts/VocareBase.astro';
+import { getCollection } from 'astro:content';
+import brasil from '../data/brasil-mapa.json';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FONTE DOS MEMBROS — vazio = usa membros.json; cole a URL CSV publicada da
+// planilha do Google para ler dela. Veja GUIA-AUTOEDICAO.md.
+// ═══════════════════════════════════════════════════════════════════════════
+const PLANILHA_CSV_URL = '';
+
+function parseCSV(text: string): string[][] {
+  const linhas: string[][] = [];
+  let campo = '', linha: string[] = [], aspas = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (aspas) {
+      if (c === '"' && text[i + 1] === '"') { campo += '"'; i++; }
+      else if (c === '"') aspas = false; else campo += c;
+    } else {
+      if (c === '"') aspas = true;
+      else if (c === ',') { linha.push(campo); campo = ''; }
+      else if (c === '\n') { linha.push(campo); linhas.push(linha); linha = []; campo = ''; }
+      else if (c === '\r') {} else campo += c;
+    }
+  }
+  if (campo !== '' || linha.length) { linha.push(campo); linhas.push(linha); }
+  return linhas;
+}
+async function membrosDaPlanilha(url: string) {
+  const res = await fetch(url);
+  const linhas = parseCSV(await res.text()).filter((l) => l.some((c) => c.trim()));
+  const header = linhas.shift()!.map((h) => h.trim().toLowerCase());
+  const sim = (v: string) => /^(sim|s|true|x|1|verdadeiro)$/i.test((v || '').trim());
+  return linhas.map((l) => {
+    const o: Record<string, string> = {};
+    header.forEach((h, i) => (o[h] = (l[i] ?? '').trim()));
+    return { data: {
+      id: o.id || o.nome?.toLowerCase().replace(/[^a-z0-9]+/g, '-'), nome: o.nome,
+      diretoria: sim(o.diretoria), edicao: o.edicao || undefined, setor: o.setor || undefined,
+      area: o.area || undefined, uf: o.uf || undefined, pais: o.pais || undefined,
+      atuacao: o.atuacao || undefined, bio: o.bio || undefined, foto: o.foto || undefined, linkedin: o.linkedin || undefined,
+    } };
+  });
+}
+let lista: any[] | null = null;
+if (PLANILHA_CSV_URL) { try { lista = await membrosDaPlanilha(PLANILHA_CSV_URL); } catch { lista = null; } }
+if (!lista || !lista.length) lista = await getCollection('membros');
+
+const membros = lista.sort((a, b) => a.data.nome.localeCompare(b.data.nome, 'pt-BR'));
+const nomePorId = Object.fromEntries(membros.map((m) => [m.data.id, m.data.nome]));
+
+// ─── Mapa: contagem por UF e por país ───
+const UFS = new Set(['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']);
+const ehBrasil = (m: any) => {
+  const uf = (m.data.uf || '').toUpperCase(); const pais = (m.data.pais || '').toLowerCase();
+  if (pais && !['brasil','brazil','br'].includes(pais)) return false;
+  return UFS.has(uf);
+};
+const contagemUF: Record<string, number> = {};
+const contagemPais: Record<string, number> = {};
+for (const m of membros) {
+  if (ehBrasil(m)) { const uf = (m.data.uf || '').toUpperCase(); contagemUF[uf] = (contagemUF[uf] || 0) + 1; }
+  else if (m.data.uf || m.data.pais) { const p = m.data.pais || m.data.uf; contagemPais[p] = (contagemPais[p] || 0) + 1; }
+}
+const maxUF = Math.max(1, ...Object.values(contagemUF));
+const paisesExterior = Object.entries(contagemPais).sort((a, b) => b[1] - a[1]);
+const tom = (n: number) => { if (!n) return '#e9edf7'; const t = 0.3 + 0.7 * (n / maxUF); return `rgba(44,74,156,${t.toFixed(2)})`; };
+
+// Diretoria + grupos
+const diretoria = membros.filter((m) => m.data.diretoria);
+const demais = membros.filter((m) => !m.data.diretoria);
+const comEd = demais.filter((m) => m.data.edicao);
+const semEd = demais.filter((m) => !m.data.edicao);
+const numOf = (s: any) => parseInt(String(s ?? '').match(/\d+/)?.[0] ?? '0', 10);
+const eds = [...new Set(comEd.map((m) => m.data.edicao))].sort((a, b) => numOf(b) - numOf(a));
+const grupos = [
+  ...eds.map((ed) => ({ titulo: `${ed}`, itens: comEd.filter((m) => m.data.edicao === ed) })),
+  ...(semEd.length ? [{ titulo: 'Membros da rede', itens: semEd }] : []),
+];
+
+// ─── Destaques ───
+const destaquesCol = (await getCollection('destaques')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const fmtData = (d: Date) => d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+const escapeHtml = (s: string) => (s || '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]!));
+// Cita pessoas dentro do texto com a marcação [[id-do-membro]]
+const renderTexto = (texto: string) =>
+  escapeHtml(texto).replace(/\[\[([^\]]+)\]\]/g, (_m, id) => {
+    const nome = nomePorId[id.trim()];
+    return nome ? `<a class="citacao" href="/membros#${id.trim()}">${escapeHtml(nome)}</a>` : '';
+  });
+const textoPlano = (texto: string) => (texto || '').replace(/\[\[([^\]]+)\]\]/g, (_m, id) => nomePorId[id.trim()] || '');
+
+const corSetor: Record<string, string> = {
+  'Setor público':'#2c4a9c','Organismos internacionais':'#57a35d','Terceiro setor':'#c9a91f','Academia':'#3c7a45','Setor privado':'#5b6b8f',
+};
+const iniciais = (nome: string) => nome.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+---
+
+<VocareBase titulo="Membros" descricao="A comunidade de membros da Rede Vocare.">
+  <section class="v-topo">
+    <div class="v-container">
+      <span class="v-pill v-pill--amarelo">A rede</span>
+      <h1>Quem faz parte da Vocare.</h1>
+      <p class="v-topo__texto">Uma comunidade multidisciplinar que atua em diferentes espaços do ecossistema público.</p>
+    </div>
+  </section>
+
+  <div class="abas-barra">
+    <div class="v-container abas">
+      <button class="aba" data-aba="lista" aria-selected="true">Lista completa</button>
+      <button class="aba" data-aba="mapa" aria-selected="false">No mapa</button>
+      <button class="aba" data-aba="destaques" aria-selected="false">Destaques</button>
+    </div>
+  </div>
+
+  {/* ═══ MAPA ═══ */}
+  <div class="painel" id="painel-mapa" hidden>
+    <section class="v-secao">
+      <div class="v-container">
+        <h2>Onde a rede está</h2>
+        <p class="texto-suave">Clique num estado ou país para ver quem está lá.</p>
+        <div class="mapa-grade">
+          <div class="mapa-wrap">
+            <svg viewBox={brasil.viewBox} class="mapa-svg" role="group" aria-label="Mapa do Brasil por estado">
+              {brasil.locations.map((loc: any) => {
+                const n = contagemUF[loc.id] || 0;
+                return (
+                  <path d={loc.path} data-uf={loc.id} class={`estado ${n ? 'tem' : ''}`}
+                    style={`fill:${tom(n)}`} role={n ? 'button' : undefined} tabindex={n ? '0' : undefined}
+                    aria-label={`${loc.name}: ${n}`}>
+                    <title>{loc.name}: {n}</title>
+                  </path>
+                );
+              })}
+            </svg>
+            <div class="mapa-legenda"><span>menos</span><i class="g0"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><span>mais</span></div>
+          </div>
+          <div class="mapa-exterior">
+            <h3>No exterior</h3>
+            {paisesExterior.length === 0 ? (
+              <p class="texto-suave">Sem membros fora do Brasil cadastrados.</p>
+            ) : (
+              <ul>
+                {paisesExterior.map(([p, n]) => (
+                  <li><button class="pais-item" data-pais={p}><span>{p}</span><span class="pais-item__n">{n}</span></button></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {/* ═══ LISTA COMPLETA ═══ */}
+  <div class="painel" id="painel-lista">
+    <div class="filtro-ativo v-container" id="filtro-ativo" hidden>
+      <span>Mostrando: <strong id="filtro-nome"></strong> <span id="filtro-contagem"></span></span>
+      <button id="filtro-limpar">Limpar filtro ✕</button>
+    </div>
+    {diretoria.length > 0 && (
+      <section class="v-secao v-secao--membros v-secao--diretoria" data-grupo>
+        <div class="v-container">
+          <span class="v-pill v-pill--amarelo">Diretoria executiva</span>
+          <div class="membros">
+            {diretoria.map((m) => (
+              <button class="membro" id={m.data.id} data-id={m.data.id} data-uf={(m.data.uf||'').toUpperCase()} data-pais={m.data.pais || ''} data-nome={m.data.nome} data-setor={m.data.setor} data-atuacao={m.data.atuacao} data-bio={m.data.bio} data-linkedin={m.data.linkedin ?? ''} aria-haspopup="dialog">
+                <span class="membro__avatar" style={`background:${corSetor[m.data.setor] ?? '#2c4a9c'}`}>
+                  {m.data.foto ? <img src={m.data.foto} alt={m.data.nome} /> : <span>{iniciais(m.data.nome)}</span>}
+                </span>
+                <span class="membro__nome">{m.data.nome}</span>
+                <span class="membro__tags">
+                  {m.data.setor && <span class="tag" style={`background:${corSetor[m.data.setor] ?? '#2c4a9c'}`}>{m.data.setor}</span>}
+                  {m.data.uf && <span class="tag tag--uf">{m.data.uf}</span>}
+                </span>
+                {m.data.area && <span class="membro__area">{m.data.area}</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+    {grupos.map((g) => (
+      <section class="v-secao v-secao--membros" data-grupo>
+        <div class="v-container">
+          <span class="v-pill">{g.titulo}</span>
+          <div class="membros">
+            {g.itens.map((m) => (
+              <button class="membro" id={m.data.id} data-id={m.data.id} data-uf={(m.data.uf||'').toUpperCase()} data-pais={m.data.pais || ''} data-nome={m.data.nome} data-setor={m.data.setor} data-atuacao={m.data.atuacao} data-bio={m.data.bio} data-linkedin={m.data.linkedin ?? ''} aria-haspopup="dialog">
+                <span class="membro__avatar" style={`background:${corSetor[m.data.setor] ?? '#2c4a9c'}`}>
+                  {m.data.foto ? <img src={m.data.foto} alt={m.data.nome} /> : <span>{iniciais(m.data.nome)}</span>}
+                </span>
+                <span class="membro__nome">{m.data.nome}</span>
+                <span class="membro__tags">
+                  {m.data.setor && <span class="tag" style={`background:${corSetor[m.data.setor] ?? '#2c4a9c'}`}>{m.data.setor}</span>}
+                  {m.data.uf && <span class="tag tag--uf">{m.data.uf}</span>}
+                </span>
+                {m.data.area && <span class="membro__area">{m.data.area}</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  {/* ═══ DESTAQUES ═══ */}
+  <div class="painel" id="painel-destaques" hidden>
+    <section class="v-secao">
+      <div class="v-container">
+        <h2>Conquistas de quem faz parte</h2>
+        {destaquesCol.length === 0 ? (
+          <p class="texto-suave">Em breve, os destaques da rede.</p>
+        ) : (
+          <div class="destaques">
+            {destaquesCol.map((d) => (
+              <article class="destaque-card" data-slug={d.id} id={`dq-${d.id}`}>
+                <div class="destaque-card__abrir" role="button" tabindex="0" aria-label={`Abrir: ${d.data.titulo}`}>
+                  {d.data.imagem && <div class="destaque-card__img"><img src={d.data.imagem} alt={d.data.titulo} loading="lazy" /></div>}
+                  <div class="destaque-card__corpo">
+                    <span class="destaque-card__data">{fmtData(d.data.data)}</span>
+                    <h3>{d.data.titulo}</h3>
+                    <p class="destaque-card__preview">{textoPlano(d.data.texto)}</p>
+                  </div>
+                </div>
+                <div class="destaque-card__acoes">
+                  <button class="acao curtir" data-slug={d.id} aria-pressed="false" aria-label="Curtir">
+                    <span class="coracao">♥</span> <span class="curtir__n">0</span>
+                  </button>
+                  <button class="acao compartilhar" data-slug={d.id} data-titulo={d.data.titulo} aria-label="Compartilhar">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.1-3.3a3 3 0 0 0 0-1.8l6.1-3.3A3 3 0 1 0 15 6l-6.1 3.3a3 3 0 1 0 0 5.4L15 18a3 3 0 1 0 3-2Z"/></svg>
+                    Compartilhar
+                  </button>
+                </div>
+                {/* Conteúdo completo do popup (citações já renderizadas) */}
+                <template class="destaque-detalhe">
+                  {d.data.imagem && <div class="dmodal__img"><img src={d.data.imagem} alt={d.data.titulo} /></div>}
+                  <div class="dmodal__corpo">
+                    <span class="destaque-card__data">{fmtData(d.data.data)}</span>
+                    <h2>{d.data.titulo}</h2>
+                    <div class="dmodal__texto" set:html={renderTexto(d.data.texto)} />
+                    {d.data.link && <a class="v-btn v-btn--linha" href={d.data.link}>Saiba mais</a>}
+                  </div>
+                </template>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: membro -->
+  <dialog id="bio" class="bio" aria-labelledby="bio-nome">
+    <button class="bio__fechar" id="bio-fechar" aria-label="Fechar">×</button>
+    <span class="bio__setor" id="bio-setor"></span>
+    <h2 id="bio-nome"></h2>
+    <p class="bio__atuacao" id="bio-atuacao"></p>
+    <p class="bio__texto" id="bio-texto"></p>
+    <a class="v-btn v-btn--linha" id="bio-linkedin" href="#" hidden>Ver no LinkedIn</a>
+  </dialog>
+
+  <!-- Modal: destaque -->
+  <dialog id="dmodal" class="dmodal" aria-labelledby="dmodal-titulo">
+    <button class="bio__fechar" id="dmodal-fechar" aria-label="Fechar">×</button>
+    <div id="dmodal-conteudo"></div>
+    <div class="dmodal__acoes">
+      <button class="acao curtir" id="dmodal-curtir" aria-pressed="false" aria-label="Curtir"><span class="coracao">♥</span> <span class="curtir__n">0</span></button>
+      <button class="acao compartilhar" id="dmodal-compartilhar" aria-label="Compartilhar">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.1-3.3a3 3 0 0 0 0-1.8l6.1-3.3A3 3 0 1 0 15 6l-6.1 3.3a3 3 0 1 0 0 5.4L15 18a3 3 0 1 0 3-2Z"/></svg>
+        Compartilhar
+      </button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" hidden>Link copiado!</div>
+</VocareBase>
+
+<script>
+  // ─── Abas ───
+  const abas = Array.from(document.querySelectorAll('.aba'));
+  const paineis = { lista: document.getElementById('painel-lista'), mapa: document.getElementById('painel-mapa'), destaques: document.getElementById('painel-destaques') };
+  function mostrarAba(nome) {
+    Object.entries(paineis).forEach(([k, el]) => { if (el) el.hidden = k !== nome; });
+    abas.forEach((a) => a.setAttribute('aria-selected', String(a.dataset.aba === nome)));
+  }
+  abas.forEach((a) => a.addEventListener('click', () => mostrarAba(a.dataset.aba)));
+
+  // ─── Modal de membro ───
+  const dlg = document.getElementById('bio');
+  const set = (id, txt) => { document.getElementById(id).textContent = txt || ''; };
+  const abrirMembro = (c) => {
+    set('bio-nome', c.dataset.nome); set('bio-atuacao', c.dataset.atuacao);
+    set('bio-texto', c.dataset.bio); set('bio-setor', c.dataset.setor);
+    const link = document.getElementById('bio-linkedin');
+    if (c.dataset.linkedin) { link.href = c.dataset.linkedin; link.hidden = false; } else link.hidden = true;
+    dlg.showModal();
+  };
+  const cards = Array.from(document.querySelectorAll('.membro'));
+  cards.forEach((c) => c.addEventListener('click', () => abrirMembro(c)));
+  document.getElementById('bio-fechar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  // ─── Curtidas (salvas neste navegador) ───
+  function lidos() { try { return JSON.parse(localStorage.getItem('vocare_curtidas') || '{}'); } catch { return {}; } }
+  function salvar(o) { try { localStorage.setItem('vocare_curtidas', JSON.stringify(o)); } catch {} }
+  function estadoCurtida(slug) { return !!lidos()[slug]; }
+  function pintarCurtir(btn, slug) {
+    const on = estadoCurtida(slug);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.classList.toggle('is-on', on);
+    const n = btn.querySelector('.curtir__n'); if (n) n.textContent = on ? '1' : '0';
+  }
+  function alternarCurtida(slug) { const o = lidos(); o[slug] = !o[slug]; salvar(o); }
+  document.querySelectorAll('.destaque-card .curtir').forEach((btn) => {
+    pintarCurtir(btn, btn.dataset.slug);
+    btn.addEventListener('click', (e) => { e.stopPropagation(); alternarCurtida(btn.dataset.slug); pintarCurtir(btn, btn.dataset.slug);
+      if (dmSlug === btn.dataset.slug) pintarCurtir(document.getElementById('dmodal-curtir'), dmSlug); });
+  });
+
+  // ─── Compartilhar ───
+  const toast = document.getElementById('toast');
+  function mostrarToast() { toast.hidden = false; setTimeout(() => (toast.hidden = true), 1800); }
+  async function compartilhar(slug, titulo) {
+    const url = location.origin + location.pathname + '#dq-' + slug;
+    try {
+      if (navigator.share) { await navigator.share({ title: titulo || 'Destaque da Rede Vocare', url }); return; }
+    } catch {}
+    try { await navigator.clipboard.writeText(url); mostrarToast(); }
+    catch { prompt('Copie o link:', url); }
+  }
+  document.querySelectorAll('.destaque-card .compartilhar').forEach((btn) => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); compartilhar(btn.dataset.slug, btn.dataset.titulo); });
+  });
+
+  // ─── Modal de destaque ───
+  const dm = document.getElementById('dmodal');
+  const conteudo = document.getElementById('dmodal-conteudo');
+  let dmSlug = null, dmTitulo = '';
+  function abrirDestaque(card) {
+    dmSlug = card.dataset.slug;
+    const tmpl = card.querySelector('.destaque-detalhe');
+    conteudo.innerHTML = '';
+    conteudo.appendChild(tmpl.content.cloneNode(true));
+    dmTitulo = conteudo.querySelector('h2')?.textContent || '';
+    pintarCurtir(document.getElementById('dmodal-curtir'), dmSlug);
+    dm.showModal();
+  }
+  document.querySelectorAll('.destaque-card').forEach((card) => {
+    const abrir = card.querySelector('.destaque-card__abrir');
+    abrir.addEventListener('click', () => abrirDestaque(card));
+    abrir.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirDestaque(card); } });
+  });
+  document.getElementById('dmodal-curtir').addEventListener('click', () => {
+    if (!dmSlug) return; alternarCurtida(dmSlug);
+    pintarCurtir(document.getElementById('dmodal-curtir'), dmSlug);
+    const noCard = document.querySelector(`.destaque-card .curtir[data-slug="${dmSlug}"]`);
+    if (noCard) pintarCurtir(noCard, dmSlug);
+  });
+  document.getElementById('dmodal-compartilhar').addEventListener('click', () => compartilhar(dmSlug, dmTitulo));
+  document.getElementById('dmodal-fechar').addEventListener('click', () => dm.close());
+  dm.addEventListener('click', (e) => { if (e.target === dm) dm.close(); });
+
+  // ─── Abrir por hash: #<id-membro> ou #dq-<slug-destaque> ───
+  function abrirPeloHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return;
+    if (h.startsWith('dq-')) {
+      const card = document.getElementById(h);
+      if (card) { mostrarAba('destaques'); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); abrirDestaque(card); }
+      return;
+    }
+    const alvo = document.getElementById(h);
+    if (alvo && alvo.classList.contains('membro')) { mostrarAba('lista'); alvo.scrollIntoView({ behavior: 'smooth', block: 'center' }); abrirMembro(alvo); }
+  }
+  window.addEventListener('load', abrirPeloHash);
+  window.addEventListener('hashchange', abrirPeloHash);
+
+  // ─── Filtro pelo mapa ───
+  const barra = document.getElementById('filtro-ativo');
+  const grupos = Array.from(document.querySelectorAll('[data-grupo]'));
+  function filtrar(tipo, valor, rotulo) {
+    mostrarAba('lista');
+    let total = 0;
+    cards.forEach((c) => { const ok = tipo === 'uf' ? c.dataset.uf === valor : c.dataset.pais === valor; c.style.display = ok ? '' : 'none'; if (ok) total++; });
+    grupos.forEach((g) => { g.style.display = g.querySelectorAll('.membro:not([style*="display: none"])').length ? '' : 'none'; });
+    set('filtro-nome', rotulo); document.getElementById('filtro-contagem').textContent = `(${total})`;
+    barra.hidden = false;
+    window.scrollTo({ top: barra.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+  }
+  function limpar() { cards.forEach((c) => (c.style.display = '')); grupos.forEach((g) => (g.style.display = '')); barra.hidden = true; }
+  document.querySelectorAll('.estado.tem').forEach((p) => {
+    p.addEventListener('click', () => filtrar('uf', p.dataset.uf, p.dataset.uf));
+    p.addEventListener('keydown', (e) => { if (e.key === 'Enter') filtrar('uf', p.dataset.uf, p.dataset.uf); });
+  });
+  document.querySelectorAll('.pais-item').forEach((b) => b.addEventListener('click', () => filtrar('pais', b.dataset.pais, b.dataset.pais)));
+  document.getElementById('filtro-limpar').addEventListener('click', limpar);
+</script>
+
+<style>
+  .v-topo { background: var(--v-azul); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .v-topo h1 { color: #fff; }
+  .v-topo__texto { color: #d7def5; max-width: 55ch; font-size: 1.1rem; }
+  .texto-suave { color: var(--v-suave); }
+  [hidden] { display: none !important; }
+
+  /* Abas */
+  .abas-barra { background: #fff; border-bottom: 1px solid #e7ebf6; position: sticky; top: 0; z-index: 20; }
+  .abas { display: flex; gap: 0.5rem; padding: 0.6rem 0; flex-wrap: wrap; }
+  .aba { font-family: var(--v-fonte-titulo); font-weight: 700; font-size: 1rem; padding: 0.5rem 1.2rem; border-radius: 999px; border: 2px solid transparent; background: var(--v-nuvem); color: var(--v-azul-tinta); cursor: pointer; }
+  .aba:hover { border-color: var(--v-verde); }
+  .aba[aria-selected="true"] { background: var(--v-azul); color: #fff; }
+
+  /* Mapa real */
+  .mapa-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3rem); margin-top: 1.5rem; align-items: start; }
+  .mapa-wrap { max-width: 500px; }
+  .mapa-svg { width: 100%; height: auto; display: block; }
+  .estado { stroke: #fff; stroke-width: 1.2; transition: fill .15s, filter .15s; }
+  .estado.tem { cursor: pointer; }
+  .estado.tem:hover, .estado.tem:focus { filter: brightness(1.08); stroke: var(--v-azul-tinta); stroke-width: 1.6; outline: none; }
+  .mapa-legenda { display: flex; align-items: center; gap: 4px; margin-top: 0.75rem; font-size: 0.75rem; color: var(--v-suave); }
+  .mapa-legenda i { width: 20px; height: 12px; border-radius: 3px; display: inline-block; }
+  .mapa-legenda .g0 { background: #e9edf7; } .mapa-legenda .g1 { background: rgba(44,74,156,0.4); }
+  .mapa-legenda .g2 { background: rgba(44,74,156,0.7); } .mapa-legenda .g3 { background: rgba(44,74,156,1); }
+  .mapa-exterior h3 { font-family: var(--v-fonte-titulo); color: var(--v-azul-tinta); margin: 0 0 0.75rem; }
+  .mapa-exterior ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .pais-item { width: 100%; display: flex; justify-content: space-between; align-items: center; background: var(--v-nuvem); border: 1px solid #e7ebf6; border-radius: 10px; padding: 0.6rem 0.9rem; cursor: pointer; font-family: inherit; font-weight: 600; color: var(--v-azul-tinta); }
+  .pais-item:hover { border-color: var(--v-verde); }
+  .pais-item__n { background: var(--v-azul); color: #fff; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; }
+
+  .filtro-ativo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; background: var(--v-nuvem); border-radius: 10px; padding: 0.7rem 1rem; }
+  .filtro-ativo strong { color: var(--v-azul); }
+  #filtro-limpar { border: none; background: var(--v-azul); color: #fff; border-radius: 999px; padding: 0.35rem 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  /* Destaques */
+  .destaques { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .destaque-card { background: #fff; border: 1px solid #e7ebf6; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .destaque-card__abrir { cursor: pointer; display: flex; flex-direction: column; flex: 1; }
+  .destaque-card:hover { border-color: var(--v-verde); box-shadow: 0 8px 20px rgba(44,74,156,0.1); }
+  .destaque-card__img { aspect-ratio: 16 / 9; background: var(--v-nuvem); overflow: hidden; }
+  .destaque-card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .destaque-card__corpo { padding: 1.25rem 1.25rem 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .destaque-card__data { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--v-verde-escuro); }
+  .destaque-card__corpo h3 { font-family: var(--v-fonte-titulo); color: var(--v-azul-tinta); margin: 0; }
+  .destaque-card__preview { color: var(--v-suave); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .destaque-card__acoes { display: flex; gap: 0.5rem; padding: 0.5rem 1rem 1rem; border-top: 1px solid #f0f2f9; margin-top: 0.5rem; }
+  .acao { display: inline-flex; align-items: center; gap: 0.35rem; background: var(--v-nuvem); border: 1px solid transparent; border-radius: 999px; padding: 0.35rem 0.8rem; font-family: inherit; font-weight: 600; font-size: 0.85rem; color: var(--v-azul-tinta); cursor: pointer; }
+  .acao:hover { border-color: var(--v-verde); }
+  .acao .coracao { color: #c7cbd8; font-size: 1rem; line-height: 1; }
+  .acao.curtir.is-on .coracao { color: #e8397c; }
+  .acao.curtir.is-on { background: #fdeaf1; }
+
+  .citacao { color: var(--v-azul); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--v-amarelo); }
+  .citacao:hover { color: var(--v-verde-escuro); }
+
+  /* Modal destaque */
+  .dmodal { border: none; border-radius: 18px; padding: 0; max-width: 560px; width: calc(100% - 2rem); color: var(--v-texto); overflow: hidden; }
+  .dmodal::backdrop { background: rgba(31,58,128,0.45); }
+  .dmodal__img { aspect-ratio: 16 / 9; background: var(--v-nuvem); }
+  .dmodal__img img { width: 100%; height: 100%; object-fit: cover; }
+  .dmodal__corpo { padding: 1.5rem 1.75rem 0.5rem; }
+  .dmodal__corpo h2 { margin: 0.3rem 0 0.75rem; }
+  .dmodal__texto { color: var(--v-suave); line-height: 1.75; }
+  .dmodal__texto a.citacao { white-space: nowrap; }
+  .dmodal .v-btn { margin-top: 1rem; }
+  .dmodal__acoes { display: flex; gap: 0.5rem; padding: 1rem 1.75rem 1.5rem; }
+
+  /* Toast */
+  .toast { position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%); background: var(--v-azul-tinta); color: #fff; padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 600; z-index: 100; }
+
+  /* Membros */
+  .v-secao--diretoria { background: #fff; }
+  .membro__area { font-size: 0.8rem; color: var(--v-suave); line-height: 1.3; }
+  .v-secao--membros { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+  .membros { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+  .membro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.6rem; background: #fff; border: 1px solid #e7ebf6; border-radius: 16px; padding: 1.5rem 1rem; cursor: pointer; font-family: inherit; transition: transform .15s, box-shadow .15s, border-color .15s; scroll-margin-top: 110px; }
+  .membro:hover { transform: translateY(-4px); border-color: var(--v-verde); box-shadow: 0 8px 20px rgba(44,74,156,0.1); }
+  .membro:focus-visible { outline: 3px solid var(--v-amarelo); outline-offset: 2px; }
+  .membro__avatar { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; color: #fff; font-family: var(--v-fonte-titulo); font-weight: 700; font-size: 1.6rem; }
+  .membro__avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .membro__nome { font-family: var(--v-fonte-titulo); font-weight: 700; color: var(--v-azul-tinta); }
+  .membro__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; }
+  .tag { font-size: 0.72rem; font-weight: 700; color: #fff; padding: 0.15rem 0.6rem; border-radius: 999px; }
+  .tag--uf { background: var(--v-nuvem) !important; color: var(--v-azul-tinta); }
+
+  .bio { border: none; border-radius: 18px; padding: 2rem; max-width: 460px; width: calc(100% - 2rem); color: var(--v-texto); }
+  .bio::backdrop { background: rgba(31,58,128,0.45); }
+  .bio__fechar { position: absolute; top: 0.9rem; right: 1rem; border: none; background: rgba(255,255,255,0.85); border-radius: 50%; width: 2rem; height: 2rem; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--v-suave); z-index: 3; }
+  .bio__setor { font-family: var(--v-fonte-titulo); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--v-verde-escuro); }
+  .bio h2 { margin: 0.4rem 0 0.2rem; }
+  .bio__atuacao { font-weight: 700; color: var(--v-azul); margin: 0 0 1rem; }
+  .bio__texto { color: var(--v-suave); line-height: 1.7; }
+
+  @media (max-width: 640px) { .mapa-grade { grid-template-columns: 1fr; } .mapa-wrap { margin: 0 auto; } }
+</style>

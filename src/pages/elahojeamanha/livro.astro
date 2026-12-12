@@ -1,0 +1,49 @@
+---
+import Base from '@layouts/ProgramaBase.astro';
+import livro from '../../data/livro.json';
+
+const disponivel = livro.status === 'disponivel';
+---
+
+<Base titulo="O livro" descricao={livro.descricao}>
+  <section class="livro-hero">
+    <div class="container livro-hero__grade">
+      <div class="livro-capa">
+        {livro.capa
+          ? <img src={livro.capa} alt={`Capa — ${livro.titulo}`} />
+          : <div class="livro-capa__ph"><span>Capa do livro</span></div>}
+      </div>
+      <div class="livro-texto">
+        <span class="olho">{disponivel ? 'Disponível' : livro.chamada}</span>
+        <h1>{livro.titulo}</h1>
+        {livro.subtitulo && <p class="livro-sub">{livro.subtitulo}</p>}
+        <p class="livro-desc">{livro.descricao}</p>
+        <div class="livro-acoes">
+          {livro.linkLeitura && <a class="btn btn--principal" href={livro.linkLeitura}>Ler o livro</a>}
+          {livro.linkCompra && <a class="btn btn--secundario" href={livro.linkCompra}>Onde comprar</a>}
+          {!livro.linkLeitura && !livro.linkCompra && (
+            <span class="livro-aviso">Os links de leitura e compra aparecerão aqui quando o livro for lançado.</span>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .livro-hero { padding: clamp(2.5rem, 7vw, 5rem) 0; }
+  .livro-hero__grade { display: grid; grid-template-columns: 300px 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+  .livro-capa img { width: 100%; border-radius: var(--raio); display: block; box-shadow: 0 16px 40px rgba(42,32,80,0.18); }
+  .livro-capa__ph { aspect-ratio: 3 / 4; border-radius: var(--raio); background: var(--lavanda-2); display: grid; place-items: center; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
+  .olho { font-family: var(--fonte-corpo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; color: var(--pink); }
+  .livro-texto h1 { color: var(--roxo); margin: 0.5rem 0; }
+  .livro-sub { font-size: 1.2rem; color: var(--roxo-tinta); font-weight: 600; }
+  .livro-desc { color: var(--texto-suave); font-size: 1.05rem; max-width: 55ch; }
+  .livro-acoes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; align-items: center; }
+  .livro-aviso { color: var(--texto-suave); font-size: 0.95rem; }
+
+  @media (max-width: 680px) {
+    .livro-hero__grade { grid-template-columns: 1fr; }
+    .livro-capa { max-width: 260px; }
+  }
+</style>

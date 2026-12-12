@@ -1,0 +1,93 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@layouts/ProgramaBase.astro';
+
+export async function getStaticPaths() {
+  const conteudos = await getCollection('historias');
+  return conteudos.map((h) => ({ params: { slug: h.id }, props: { historia: h } }));
+}
+
+const { historia } = Astro.props;
+const { Content } = await render(historia);
+const d = historia.data;
+const fmt = (dt: Date) => dt.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+const iniciais = (n?: string) => (n ?? '').split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
+
+const outras = (await getCollection('historias'))
+  .filter((h) => h.id !== historia.id)
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 2);
+---
+
+<Base titulo={d.titulo} descricao={d.resumo}>
+  <article>
+    <header class="post-topo">
+      <div class="container">
+        <span class="tag">{d.categoria}</span>
+        <h1>{d.titulo}</h1>
+        <div class="autoria">
+          <span class="autoria__av">{iniciais(d.autor)}</span>
+          <span>Por <strong>{d.autor ?? 'Equipe Ela Hoje, Eu Amanhã'}</strong><br /><small>{fmt(d.data)}</small></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="capa" style={d.capa ? `background-image:url(${d.capa})` : ''}>
+      {!d.capa && <span class="capa__ph">Espaço para imagem de capa</span>}
+    </div>
+
+    <div class="secao">
+      <div class="container prosa">
+        <p class="lead">{d.resumo}</p>
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {outras.length > 0 && (
+    <section class="secao secao--outras">
+      <div class="container">
+        <p class="olho">Continue lendo</p>
+        <div class="grade">
+          {outras.map((h) => (
+            <a href={`/elahojeamanha/historias/${h.id}`} class="card post">
+              <span class="tag">{h.data.categoria}</span>
+              <h3>{h.data.titulo}</h3>
+              <p class="post__resumo">{h.data.resumo}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <p class="voltar container"><a href="/elahojeamanha/historias">← Todos os conteúdos</a></p>
+</Base>
+
+<style>
+  .post-topo { background: var(--roxo); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0 2rem; }
+  .tag { display: inline-block; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--roxo); background: #fff; padding: 0.25rem 0.7rem; border-radius: 999px; }
+  .post-topo h1 { margin: 0.75rem 0 1rem; }
+  .autoria { display: flex; align-items: center; gap: 0.6rem; color: #e4dff5; }
+  .autoria strong { color: #fff; }
+  .autoria small { color: #cfc7ea; }
+  .autoria__av { width: 40px; height: 40px; border-radius: 50%; background: var(--pink); color: #fff; display: grid; place-items: center; font-family: var(--fonte-titulo); font-weight: 700; flex: none; }
+
+  .capa { background: var(--lavanda-2); background-size: cover; background-position: center; min-height: clamp(200px, 34vw, 380px); display: grid; place-items: center; }
+  .capa__ph { color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; }
+
+  .prosa { max-width: 66ch; }
+  .lead { font-size: 1.25rem; color: var(--texto); font-weight: 600; }
+  .prosa :global(p) { color: var(--texto-suave); }
+  .prosa :global(strong) { color: var(--texto); }
+
+  .secao--outras { background: var(--lavanda-2); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--gap); margin-top: 1.5rem; }
+  .card { background: #fff; border-radius: var(--raio); padding: 1.6rem; }
+  .post { text-decoration: none; color: inherit; transition: transform 0.18s ease; }
+  .post:hover { transform: translateY(-4px); }
+  .post h3 { color: var(--roxo); margin: 0.75rem 0 0; }
+  .post__resumo { color: var(--texto-suave); }
+  .voltar { display: block; padding-bottom: 3rem; }
+  .voltar a { color: var(--roxo); font-weight: 600; }
+</style>

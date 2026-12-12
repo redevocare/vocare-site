@@ -1,0 +1,46 @@
+---
+import LogoVocare from '@components/LogoVocare.astro';
+---
+<footer class="vf">
+  <div class="v-container vf__grade">
+    <div>
+<div class="vf__marca"><img src="/vocare/vocare horizontal logo branca (1).png" alt="Rede Vocare" class="vf__logo" /></div>      
+<p class="vf__texto">Conectando pessoas comprometidas com o interesse público.</p>
+    </div>
+    <div>
+      <h3 class="vf__titulo">Navegar</h3>
+      <ul class="vf__lista">
+        <li><a href="/#sobre">A Vocare</a></li>
+        <li><a href="/membros">Membros da rede</a></li>
+        <li><a href="/elahojeamanha">Ela Hoje, Eu Amanhã</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="vf__titulo">Contato</h3>
+      <p class="vf__texto">
+        <a href="mailto:redevocare@gmail.com">redevocare@gmail.com</a><br />
+        <a href="https://www.instagram.com/redevocare/m">@redevocare</a> 
+      </p>
+    </div>
+  </div>
+  <div class="v-container vf__base">
+    <span>© {new Date().getFullYear()} Rede Vocare</span>
+  <span></span>
+  </div>
+</footer>
+
+<style>
+  .vf__logo { height: 50px; width: auto; }
+  .vf { background: var(--v-azul-tinta); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0 1.5rem; }
+  .vf__grade { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .vf__marca { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .vf__marca span { font-family: var(--v-fonte-titulo); font-weight: 700; font-size: 1.4rem; }
+  .vf__texto { color: #c3ccec; }
+  .vf__texto a { color: #fff; }
+  .vf__titulo { font-family: var(--v-fonte-titulo); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: #94a2d4; margin-bottom: 0.75rem; }
+  .vf__lista { list-style: none; margin: 0; padding: 0; }
+  .vf__lista li { margin-bottom: 0.4rem; }
+  .vf__lista a { color: #d5ddf5; text-decoration: none; }
+  .vf__lista a:hover { color: #fff; }
+  .vf__base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.85rem; color: #94a2d4; }
+</style>

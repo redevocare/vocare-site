@@ -1,0 +1,301 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/ProgramaBase.astro';
+import PessoaCard from '@components/PessoaCard.astro';
+import PessoaModal from '@components/PessoaModal.astro';
+
+const edicoes = await getCollection('edicoes');
+const e2025 = edicoes.find((e) => e.id === '2025');
+const participantes = await getCollection('participantes');
+const destaques = participantes.filter((p) => p.data.destaque).slice(0, 4);
+
+const conteudos = (await getCollection('historias'))
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 3);
+const fmt = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+
+// Números da edição 2025 para a seção "os números encontram histórias"
+const numeros = [
+  { valor: "40", rotulo: "jovens formadas" },
+  { valor: "2", rotulo: "edições realizadas" },
+  { valor: "36", rotulo: "professoras" },
+  { valor: "40", rotulo: "mentoras" },
+];
+
+const jornada = [
+  { titulo: 'Ela se forma e se reconhece', texto: 'Amplia o conhecimento sobre o Estado e passa a se ver como liderança pública.' },
+  { titulo: 'Ela conecta outras mulheres', texto: 'Compartilha referências e inspira outras jovens a considerar o setor público.' },
+  { titulo: 'A rede cresce', texto: 'Mais mulheres preparadas e conectadas passam a ocupar espaços de decisão.' },
+];
+
+// Espaços para figuras/logos de quem constrói junto
+const parceiros = await getCollection('parceiros');
+// Espaços para a galeria de fotos (carrossel)
+const galFiles = import.meta.glob('/src/galeria/**/*.{jpg,jpeg,png,webp,svg,JPG,JPEG,PNG,WEBP}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const todasFotos = Object.values(galFiles);
+---
+
+<Base titulo="Início">
+  <!-- HERO: logo/nome como imagem + explicação simples -->
+  <section class="hero">
+    <div class="hero__bolhas" aria-hidden="true">
+      <span class="bolha b1"></span><span class="bolha b2"></span>
+      <span class="bolha b3"></span><span class="bolha b4"></span>
+    </div>
+    <div class="container hero__grade">
+      <div class="hero__conteudo">
+        <img class="hero__logo" src="/programa/logo-ela-hoje.svg" alt="Ela Hoje, Eu Amanhã"/>
+        <p class="hero__texto">
+          É um programa que conecta <strong>jovens mulheres</strong> a
+          <strong> servidoras públicas</strong> para mostrar, na prática, que dá
+          para ocupar espaços de decisão no setor público.
+        </p>
+        <p class="hero__passos">Formar · Inspirar · Convocar</p>
+        <div class="hero__acoes">
+          <a href="/elahojeamanha/edicoes/2026" class="btn btn--principal">Acompanhar a edição 2026</a>
+          <a href="/elahojeamanha/apoie" class="btn btn--secundario-claro">Apoie o programa</a>
+        </div>
+      </div>
+    </div>
+    <svg class="onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="var(--lavanda)"/>
+    </svg>
+  </section>
+
+  <!-- PROCESSO (substitui "o que já entregamos") -->
+  <section class="secao">
+    <div class="container">
+      <p class="olho">Como funciona</p>
+      <h2 class="titulo-misto">Uma jovem apoiada <em>hoje</em> amplia toda uma rede <em>amanhã.</em></h2>
+      <ol class="jornada">
+        {jornada.map((etapa, i) => (
+          <li class="jornada__item reveal">
+            <span class="jornada__num">{i + 1}</span>
+            <div><h3>{etapa.titulo}</h3><p>{etapa.texto}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- OS NÚMEROS ENCONTRAM HISTÓRIAS: números + pessoas (modal) -->
+  <section class="secao secao--historias">
+    <div class="container">
+      <p class="olho">Números encontram histórias</p>
+      <h2>Por trás dos números, trajetórias reais.</h2>
+
+      {numeros.length > 0 && (
+        <ul class="numeros-pills">
+          {numeros.map((n) => (
+            <li><strong data-count={/^\d+$/.test(n.valor) ? n.valor : undefined}>{n.valor}</strong> <span>{n.rotulo}</span></li>
+          ))}
+        </ul>
+      )}
+
+      <p class="legenda">❝ depoimento — clique na pessoa para ler</p>
+      <div class="pessoas-grade">
+        {destaques.map((p) => <PessoaCard pessoa={{ ...p.data }} />)}
+      </div>
+      <a href="/elahojeamanha/rede" class="btn btn--secundario" style="margin-top:2rem">Conhecer a rede</a>
+    </div>
+  </section>
+
+  <!-- CONTEÚDOS (avisos, ideias, trajetórias) -->
+  {conteudos.length > 0 && (
+    <section class="secao">
+      <div class="container">
+        <div class="secao__cabec">
+          <div>
+            <p class="olho">Para acompanhar</p>
+            <h2>Conteúdos &amp; avisos</h2>
+          </div>
+          <a href="/elahojeamanha/historias" class="btn btn--secundario">Ver todos</a>
+        </div>
+        <div class="grade grade--3" style="margin-top:2rem">
+          {conteudos.map((h) => (
+            <a href={`/elahojeamanha/historias/${h.id}`} class="card post reveal">
+              <span class="tag">{h.data.categoria}</span>
+              <h3>{h.data.titulo}</h3>
+              <p class="post__resumo">{h.data.resumo}</p>
+              <span class="data">{h.data.autor ?? 'Equipe'} · {fmt(h.data.data)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- QUEM CONSTRÓI COM A GENTE: espaços para figuras/logos -->
+  <section class="secao secao--confia">
+    <div class="container">
+      <p class="olho">Quem constrói com a gente</p>
+      <div class="logos-grade">
+        {parceiros.map((p) => (
+  <div class="logo-slot" title={p.data.nome}>
+    {p.data.logo
+      ? <img src={p.data.logo} alt={p.data.nome} />
+      : <span>{p.data.nome}</span>}
+  </div>
+))}
+      </div>
+      <p class="nota">Organizações, do ecossistema ou não, que já estiveram com a gente.</p>
+    </div>
+  </section>
+
+  <!-- RESUMO REDE VOCARE (quem faz o programa) -->
+  <section class="secao secao--vocare">
+    <div class="container vocare-bloco">
+      <div>
+        <p class="olho olho--claro">Quem realiza</p>
+        <h2>Uma iniciativa da Rede Vocare</h2>
+        <p>
+          O Ela Hoje, Eu Amanhã é um projeto da Rede Vocare, uma comunidade de
+          profissionais comprometidos com o fortalecimento do público,
+          com apoio da Fundación Botín.
+        </p>
+        <a href="/" class="btn btn--claro">Conhecer a Vocare</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA (carrossel) -->
+  <section class="secao secao--galeria">
+    <div class="container">
+      <div class="secao__cabec">
+        <div><p class="olho">Galeria</p><h2>Momentos do programa</h2></div>
+        <div class="galeria__nav">
+          <button class="galeria__btn" data-dir="-1" aria-label="Anterior">←</button>
+          <button class="galeria__btn" data-dir="1" aria-label="Próximo">→</button>
+        </div>
+      </div>
+    </div>
+          <div class="galeria__track" id="galeria" data-limite="8">
+        {todasFotos.map((src) => (
+          <div class="galeria__item"><img src={src} alt="" loading="lazy" /></div>
+        ))}
+      </div>
+  </section>
+
+  <PessoaModal />
+</Base>
+
+<script>
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  const contar = (el) => {
+    const alvo = parseInt(el.dataset.count, 10);
+    if (reduzido || isNaN(alvo)) return;
+    const dur = 1100, ini = performance.now();
+    const passo = (now) => {
+      const p = Math.min((now - ini) / dur, 1);
+      el.textContent = String(Math.round(alvo * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const co = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { contar(e.target); co.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach((el) => co.observe(el));
+
+  // Carrossel da galeria
+   // Carrossel da galeria (embaralha e limita, e liga as setas)
+  const galTrack = document.getElementById('galeria');
+  if (galTrack) {
+    const filhos = Array.from(galTrack.children);
+    for (let i = filhos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [filhos[i], filhos[j]] = [filhos[j], filhos[i]];
+    }
+    filhos.forEach((el) => galTrack.appendChild(el));
+    const limite = parseInt(galTrack.dataset.limite || '0', 10);
+    if (limite > 0) filhos.slice(limite).forEach((el) => el.remove());
+
+    document.querySelectorAll('.galeria__btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        const dir = Number(b.dataset.dir);
+        galTrack.scrollBy({ left: dir * galTrack.clientWidth * 0.8, behavior: 'smooth' });
+      }),
+    );
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero { position: relative; background: var(--roxo); color: #fff; padding: clamp(3rem, 8vw, 6rem) 0 5rem; overflow: hidden; }
+  .hero__bolhas { position: absolute; inset: 0; }
+  .bolha { animation: flutua 9s ease-in-out infinite; }
+  .b1 { width: 300px; height: 300px; background: var(--pink); top: -60px; right: 6%; opacity: 0.45; }
+  .b2 { width: 200px; height: 200px; background: var(--coral); bottom: 10%; right: 24%; opacity: 0.4; animation-delay: -3s; }
+  .b3 { width: 150px; height: 150px; background: #8f7de0; top: 30%; left: -40px; opacity: 0.5; animation-delay: -5s; }
+  .b4 { width: 90px; height: 90px; background: var(--coral); top: 16%; right: 44%; opacity: 0.5; animation-delay: -1.5s; }
+  .hero__grade { position: relative; z-index: 1; }
+  .hero__conteudo { max-width: 640px; }
+  .hero__logo { width: min(340px, 80%); height: auto; margin-bottom: 1rem; margin-left: 0rem;}
+  .hero__texto { font-size: 1.25rem; color: #e7e2f6; max-width: 46ch; }
+  .hero__texto strong { color: #fff; }
+  .hero__passos { font-family: var(--fonte-titulo); font-weight: 600; letter-spacing: 0.04em; color: var(--white); margin: 0.5rem 0 1.5rem; }
+  .hero__acoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn--secundario-claro { background: transparent; color: #fff; border: 2px solid #fff; border-radius: 999px; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.05rem; padding: 0.85rem 1.6rem; text-decoration: none; display: inline-flex; align-items: center; transition: transform .15s, background .15s, color .15s; }
+  .btn--secundario-claro:hover { transform: translateY(-2px); background: #fff; color: var(--roxo); }
+  .onda { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; display: block; }
+
+  .titulo-misto em { font-style: normal; color: var(--pink); }
+  .secao__cabec { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  /* Jornada */
+  .jornada { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+  .jornada__item { display: flex; gap: 1.25rem; align-items: flex-start; background: #fff; border-radius: var(--raio); padding: 1.5rem; }
+  .jornada__num { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--roxo); color: #fff; font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.3rem; }
+  .jornada__item h3 { color: var(--roxo); }
+  .jornada__item p { margin: 0; color: var(--texto-suave); }
+
+  /* Números encontram histórias */
+  .secao--historias { background: var(--lavanda-2); }
+  .numeros-pills { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .numeros-pills li { background: #fff; border-radius: 999px; padding: 0.5rem 1.1rem; display: inline-flex; align-items: baseline; gap: 0.45rem; }
+  .numeros-pills strong { font-family: var(--fonte-titulo); font-size: 1.35rem; color: var(--pink); }
+  .numeros-pills span { color: var(--texto-suave); }
+  .legenda { color: var(--pink); font-weight: 600; font-size: 0.9rem; margin: 1.5rem 0 0.75rem; }
+  .pessoas-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.1rem; }
+
+  /* Conteúdos */
+  .tag { display: inline-block; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--pink); background: #fff0f5; padding: 0.25rem 0.7rem; border-radius: 999px; }
+  .post { text-decoration: none; color: inherit; transition: transform 0.15s ease; }
+  .post:hover { transform: translateY(-4px); }
+  .post h3 { color: var(--roxo); margin: 0.75rem 0 0; }
+  .post__resumo { color: var(--texto-suave); }
+  .data { display: block; margin-top: 0.75rem; color: var(--texto-suave); font-size: 0.85rem; }
+
+  /* Quem constrói */
+  .secao--confia { background: var(--superficie); }
+  .logos-grade { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+  .logo-slot { width: 150px; }
+  .nota { color: var(--texto-suave); font-size: 0.85rem; margin-top: 1rem; }
+
+  /* Vocare */
+  .secao--vocare { background: var(--roxo); color: #fff; }
+  .olho--claro { color: #ffc7de; }
+  .vocare-bloco { max-width: 60ch; }
+  .vocare-bloco p { color: #e4dff5; font-size: 1.1rem; }
+
+  /* Galeria carrossel */
+  .secao--galeria { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .galeria__nav { display: flex; gap: 0.5rem; }
+  .galeria__btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--roxo); background: #fff; color: var(--roxo); font-size: 1.2rem; cursor: pointer; }
+  .galeria__btn:hover { background: var(--roxo); color: #fff; }
+  .galeria__track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 0; scrollbar-width: none; }
+  .galeria__track::-webkit-scrollbar { display: none; }
+  .galeria__item { flex: 0 0 min(340px, 78%); scroll-snap-align: start; aspect-ratio: 4 / 3; border-radius: var(--raio); background: var(--lavanda-2); display: grid; place-items: center; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; overflow: hidden;}
+  .galeria__item img { width: 100%; height: 100%; object-fit: contain; }
+
+  @media (prefers-reduced-motion: reduce) { .bolha { animation: none; } }
+</style>

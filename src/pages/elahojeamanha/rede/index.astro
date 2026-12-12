@@ -1,0 +1,129 @@
+---
+import Base from '@layouts/ProgramaBase.astro';
+import PessoaCard from '@components/PessoaCard.astro';
+import PessoaModal from '@components/PessoaModal.astro';
+import { getCollection } from 'astro:content';
+import brasil from '../../../data/brasil-mapa.json';
+
+const pessoas = await getCollection('participantes');
+const participantes = pessoas.filter((p) => p.data.papel === 'participante');
+
+// Agrupa por edição (mais recente primeiro).
+const porEdicao = [...new Set(participantes.map((p) => p.data.edicao))]
+  .sort((a, b) => b.localeCompare(a))
+  .map((ed) => ({ ed, itens: participantes.filter((p) => p.data.edicao === ed) }));
+
+const temDepo = participantes.some((p) => p.data.frase);
+
+// ─── Mapa: contagem por estado ───
+const UFS = new Set(['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']);
+const contagemUF: Record<string, number> = {};
+for (const p of participantes) {
+  const uf = (p.data.uf || '').toUpperCase();
+  if (UFS.has(uf)) contagemUF[uf] = (contagemUF[uf] || 0) + 1;
+}
+const maxUF = Math.max(1, ...Object.values(contagemUF));
+const totalMapeadas = Object.values(contagemUF).reduce((a, b) => a + b, 0);
+const nEstados = Object.keys(contagemUF).length;
+// Tom roxo do programa
+const tom = (n: number) => { if (!n) return '#ece9f6'; const t = 0.3 + 0.7 * (n / maxUF); return `rgba(106,79,182,${t.toFixed(2)})`; };
+---
+
+<Base titulo="A rede" descricao="As participantes do programa, edição a edição.">
+  <section class="topo">
+    <div class="container">
+      <p class="olho olho--claro">A vitrine do programa</p>
+      <h1>As participantes, edição a edição</h1>
+      <p class="topo__texto">
+        Cada trajetória aqui é prova de que o caminho existe e um convite para
+        quem vem a seguir.
+      </p>
+    </div>
+  </section>
+
+  {/* ── MAPA ── */}
+  {totalMapeadas > 0 && (
+    <section class="secao secao--mapa">
+      <div class="container">
+        <p class="olho">No mapa</p>
+        <h2>De onde vêm as participantes</h2>
+        <p class="mapa-sub">{totalMapeadas} participantes em {nEstados} estados. Clique num estado para filtrar.</p>
+        <div class="mapa-wrap">
+          <svg viewBox={brasil.viewBox} class="mapa-svg" role="group" aria-label="Mapa do Brasil">
+            {brasil.locations.map((loc: any) => {
+              const n = contagemUF[loc.id] || 0;
+              return (
+                <path d={loc.path} data-uf={loc.id} class={`estado ${n ? 'tem' : ''}`} style={`fill:${tom(n)}`}
+                  role={n ? 'button' : undefined} tabindex={n ? '0' : undefined} aria-label={`${loc.name}: ${n}`}>
+                  <title>{loc.name}: {n}</title>
+                </path>
+              );
+            })}
+          </svg>
+        </div>
+        <div class="filtro-ativo" id="filtro-ativo" hidden>
+          <span>Mostrando: <strong id="filtro-nome"></strong> <span id="filtro-contagem"></span></span>
+          <button id="filtro-limpar">Limpar filtro ✕</button>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {temDepo && <p class="legenda container">❝ depoimento — clique na pessoa para ler</p>}
+
+  {porEdicao.map(({ ed, itens }) => (
+    <section class="secao" data-grupo>
+      <div class="container">
+        <p class="olho">Edição {ed}</p>
+        <div class="pessoas-grade">
+          {itens.map((p) => <PessoaCard pessoa={{ ...p.data }} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <PessoaModal />
+</Base>
+
+<script>
+  const estados = Array.from(document.querySelectorAll('.estado.tem'));
+  const cards = Array.from(document.querySelectorAll('.pessoa-card'));
+  const grupos = Array.from(document.querySelectorAll('[data-grupo]'));
+  const barra = document.getElementById('filtro-ativo');
+  function filtrar(uf) {
+    let total = 0;
+    cards.forEach((c) => { const ok = c.dataset.uf === uf; c.style.display = ok ? '' : 'none'; if (ok) total++; });
+    grupos.forEach((g) => { g.style.display = g.querySelectorAll('.pessoa-card:not([style*="display: none"])').length ? '' : 'none'; });
+    document.getElementById('filtro-nome').textContent = uf;
+    document.getElementById('filtro-contagem').textContent = `(${total})`;
+    barra.hidden = false;
+  }
+  function limpar() { cards.forEach((c) => (c.style.display = '')); grupos.forEach((g) => (g.style.display = '')); barra.hidden = true; }
+  estados.forEach((p) => {
+    p.addEventListener('click', () => filtrar(p.dataset.uf));
+    p.addEventListener('keydown', (e) => { if (e.key === 'Enter') filtrar(p.dataset.uf); });
+  });
+  document.getElementById('filtro-limpar')?.addEventListener('click', limpar);
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .topo { background: var(--pink); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .olho--claro { color: #ffe0ee; }
+  .topo__texto { color: #ffe5f0; max-width: 50ch; font-size: 1.1rem; }
+  .legenda { display: block; color: var(--pink); font-weight: 600; font-size: 0.9rem; padding-top: 1.5rem; }
+  .pessoas-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.1rem; margin-top: 1rem; }
+  .secao { padding-block: clamp(2rem, 4vw, 3rem); }
+
+  /* Mapa */
+  .secao--mapa { background: var(--lavanda); }
+  .mapa-sub { color: var(--texto-suave); margin-top: 0.3rem; }
+  .mapa-wrap { max-width: 440px; margin: 1.5rem auto 0; }
+  .mapa-svg { width: 100%; height: auto; display: block; }
+  .estado { stroke: #fff; stroke-width: 1.2; transition: filter .15s; }
+  .estado.tem { cursor: pointer; }
+  .estado.tem:hover, .estado.tem:focus { filter: brightness(1.08); stroke: var(--roxo-tinta); stroke-width: 1.6; outline: none; }
+  .filtro-ativo { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; background: #fff; border-radius: 10px; padding: 0.7rem 1rem; }
+  .filtro-ativo strong { color: var(--roxo); }
+  #filtro-limpar { border: none; background: var(--roxo); color: #fff; border-radius: 999px; padding: 0.35rem 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+</style>

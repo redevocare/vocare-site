@@ -1,0 +1,8 @@
+Fotos das participantes, mentoras e professoras do programa.
+
+Coloque as imagens aqui (ex.: giovana-leme.jpg) e, no arquivo da
+pessoa em src/content/participantes/nome.md, adicione no cabeçalho:
+
+  foto: "/participantes/giovana-leme.jpg"
+
+Dica: imagens quadradas (400x400px). Sem foto, aparecem as iniciais.

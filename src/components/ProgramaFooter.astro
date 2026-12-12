@@ -1,0 +1,51 @@
+---
+---
+<footer class="rodape">
+  <div class="container rodape__grade">
+    <div>
+      <p class="rodape__marca">Ela hoje, eu amanhã</p>
+      <p class="rodape__texto">
+        Transformando referência em caminho para jovens mulheres no setor público.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="rodape__titulo">Navegar</h3>
+      <ul class="rodape__lista">
+        <li><a href="/elahojeamanha/edicoes">Edições</a></li>
+        <li><a href="/elahojeamanha/rede">Rede</a></li>
+        <li><a href="/elahojeamanha/historias">Conteúdos</a></li>
+        <li><a href="/elahojeamanha/apoie">Apoie</a></li>
+        <li><a href="/">Sobre a Vocare</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="rodape__titulo">Contato</h3>
+      <p class="rodape__texto">
+        <a href="mailto:elahojeamanha@gmail.com">elahojeamanha@gmail.com</a><br />
+        (54) 99659-9487 — Tainata Modesti<br />
+        <a href="https://www.instagram.com/elahoje.euamanha">@elahojeamanha</a><br />
+      </p>
+    </div>
+  </div>
+
+  <div class="container rodape__base">
+    <span>© {new Date().getFullYear()} Ela Hoje, Eu Amanhã</span>
+    <span>Realização: Rede Vocare</span>
+  </div>
+</footer>
+
+<style>
+  .rodape { background: var(--roxo-tinta); color: #fff; padding: clamp(3rem, 6vw, 4rem) 0 1.5rem; margin-top: auto; }
+  .rodape__grade { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .rodape__marca { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .rodape__titulo { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: #b7aede; margin-bottom: 0.75rem; }
+  .rodape__texto { color: #d9d4ec; font-size: 0.95rem; }
+  .rodape__texto a { color: #fff; }
+  .rodape__lista { list-style: none; margin: 0; padding: 0; }
+  .rodape__lista li { margin-bottom: 0.35rem; }
+  .rodape__lista a { color: #d9d4ec; text-decoration: none; }
+  .rodape__lista a:hover { color: #fff; }
+  .rodape__base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; color: #b7aede; }
+</style>

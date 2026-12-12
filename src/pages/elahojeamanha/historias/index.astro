@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/ProgramaBase.astro';
+
+const conteudos = (await getCollection('historias')).sort(
+  (a, b) => b.data.data.getTime() - a.data.data.getTime(),
+);
+const [destaque, ...resto] = conteudos;
+const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+const iniciais = (n?: string) => (n ?? '').split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
+---
+
+<Base titulo="Conteúdos" descricao="Trajetórias, ideias, bastidores e avisos do programa.">
+  <section class="topo">
+    <div class="container">
+      <p class="olho olho--claro">Conteúdos</p>
+      <h1>Ideias, trajetórias e avisos do programa</h1>
+      <p class="topo__texto">
+        Acompanhe o que acontece entre uma edição e outra: histórias que inspiram,
+        reflexões sobre representação e novidades do programa.
+      </p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      {destaque && (
+        <a href={`/elahojeamanha/historias/${destaque.id}`} class="destaque">
+          <div class="capa" style={destaque.data.capa ? `background-image:url(${destaque.data.capa})` : ''}>
+            {!destaque.data.capa && <span class="capa__ph">imagem de capa</span>}
+          </div>
+          <div class="destaque__texto">
+            <span class="tag">{destaque.data.categoria}</span>
+            <h2>{destaque.data.titulo}</h2>
+            <p>{destaque.data.resumo}</p>
+            <div class="autoria">
+              <span class="autoria__av">{iniciais(destaque.data.autor)}</span>
+              <span>{destaque.data.autor ?? 'Equipe'}<br /><small>{fmt(destaque.data.data)}</small></span>
+            </div>
+          </div>
+        </a>
+      )}
+
+      <div class="grade">
+        {resto.map((h) => (
+          <a href={`/elahojeamanha/historias/${h.id}`} class="post">
+            <div class="capa capa--sm" style={h.data.capa ? `background-image:url(${h.data.capa})` : ''}>
+              {!h.data.capa && <span class="capa__ph">imagem</span>}
+            </div>
+            <div class="post__corpo">
+              <span class="tag">{h.data.categoria}</span>
+              <h3>{h.data.titulo}</h3>
+              <p class="post__resumo">{h.data.resumo}</p>
+              <div class="autoria">
+                <span class="autoria__av">{iniciais(h.data.autor)}</span>
+                <span>{h.data.autor ?? 'Equipe'}<br /><small>{fmt(h.data.data)}</small></span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .topo { background: var(--coral); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .olho--claro { color: #ffe2d8; }
+  .topo__texto { color: #ffe4da; max-width: 54ch; font-size: 1.1rem; }
+
+  .tag { display: inline-block; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--pink); background: #fff0f5; padding: 0.25rem 0.7rem; border-radius: 999px; }
+
+  .capa { background: var(--lavanda-2); background-size: cover; background-position: center; display: grid; place-items: center; min-height: 200px; }
+  .capa__ph { color: var(--texto-suave); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .capa--sm { min-height: 150px; }
+
+  .destaque { display: grid; grid-template-columns: 0.9fr 1.1fr; background: #fff; border-radius: var(--raio); overflow: hidden; text-decoration: none; color: inherit; margin-bottom: var(--gap); transition: transform 0.18s ease; }
+  .destaque:hover { transform: translateY(-4px); }
+  .destaque__texto { padding: clamp(1.5rem, 4vw, 2.5rem); }
+  .destaque__texto h2 { color: var(--roxo); margin-top: 0.6rem; }
+  .destaque__texto p { color: var(--texto-suave); }
+
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+  .post { background: #fff; border-radius: var(--raio); overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.18s ease; }
+  .post:hover { transform: translateY(-4px); }
+  .post__corpo { padding: 1.5rem; }
+  .post h3 { color: var(--roxo); margin: 0.6rem 0 0; }
+  .post__resumo { color: var(--texto-suave); }
+
+  .autoria { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; font-size: 0.85rem; color: var(--texto); }
+  .autoria small { color: var(--texto-suave); }
+  .autoria__av { width: 34px; height: 34px; border-radius: 50%; background: var(--roxo); color: #fff; display: grid; place-items: center; font-family: var(--fonte-titulo); font-weight: 700; font-size: 0.8rem; flex: none; }
+
+  @media (max-width: 700px) { .destaque { grid-template-columns: 1fr; } }
+</style>

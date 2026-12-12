@@ -1,0 +1,97 @@
+/* =========================================================================
+   Rede Vocare — tokens de marca (azul / verde / amarelo, do deck oficial)
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Mulish:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --v-azul: #2c4a9c;
+  --v-azul-tinta: #1f3a80;
+  --v-azul-escuro: #17306b;
+  --v-verde: #57a35d;
+  --v-verde-escuro: #3c7a45;
+  --v-amarelo: #e7db4c;
+  --v-branco: #ffffff;
+  --v-nuvem: #f4f6fc;
+  --v-cinza: #56607a;
+
+  --v-bg: var(--v-branco);
+  --v-texto: var(--v-azul-tinta);
+  --v-suave: var(--v-cinza);
+  --v-acento: var(--v-verde);
+
+  --v-fonte-titulo: 'Quicksand', system-ui, sans-serif;
+  --v-fonte-corpo: 'Mulish', system-ui, sans-serif;
+
+  --v-max: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.v-body {
+  margin: 0;
+  font-family: var(--v-fonte-corpo);
+  color: var(--v-texto);
+  background: var(--v-bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.v-body h1, .v-body h2, .v-body h3 {
+  font-family: var(--v-fonte-titulo);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0 0 0.5em;
+  color: var(--v-azul-tinta);
+}
+.v-body h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.v-body h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+.v-body h3 { font-size: 1.2rem; }
+.v-body p { margin: 0 0 1rem; }
+.v-body a { color: inherit; }
+.v-body img { max-width: 100%; display: block; }
+
+.v-container { width: min(100% - 2.5rem, var(--v-max)); margin-inline: auto; }
+.v-secao { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+main { flex: 1; }
+
+/* Etiqueta em pílula (verde), como no deck */
+.v-pill {
+  display: inline-block;
+  font-family: var(--v-fonte-titulo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--v-verde);
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  margin: 0 0 1.1rem;
+}
+
+.v-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--v-fonte-titulo); font-weight: 600; font-size: 1rem;
+  padding: 0.8rem 1.6rem; border-radius: 999px;
+  border: 2px solid transparent; text-decoration: none; cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.v-btn:hover { transform: translateY(-2px); }
+.v-btn:focus-visible { outline: 3px solid var(--v-amarelo); outline-offset: 3px; }
+.v-btn--azul { background: var(--v-azul); color: #fff; color: rgb(255, 255, 255) !important;}
+.v-btn--azul:hover { background: var(--v-azul-escuro); }
+.v-btn--claro { background: #fff; color: var(--v-azul) !important; }
+.v-btn--claro:hover { background: var(--v-verde); color: rgb(255, 255, 255) !important;}
+.v-btn--linha { background: transparent; color: var(--v-azul); border-color: var(--v-azul); }
+.v-btn--linha:hover { background: var(--v-azul); color: #fff; }
+.v-btn--linha-claro { background: transparent; color: #fff; border-color: #fff; }
+.v-btn--linha-claro:hover { background: #fff; color: var(--v-azul); }
+
+.v-acesso { position: absolute; left: -9999px; }
+.v-acesso:focus { position: fixed; left: 1rem; top: 1rem; z-index: 100; background: #fff; padding: 0.6rem 1rem; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
